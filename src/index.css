@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* Signature TCET ACM SIGAI Color Palette */
+  --color-sigai-orange: #ff6a00;
+  --color-sigai-yellow: #facc15;
+  --color-sigai-pink: #ff70a6;
+  --color-sigai-black: #000000;
+  --color-sigai-charcoal: #09090b;
+  --color-sigai-surface: #111114;
+  --color-sigai-surface-alt: #18181b;
+
+  /* Font Families */
+  --font-display: "Anton", "Bebas Neue", "Inter", -apple-system, sans-serif;
+  --font-condensed: "Bebas Neue", "Anton", -apple-system, sans-serif;
+  --font-editorial: "Instrument Serif", "Playfair Display", Georgia, serif;
+  --font-code: "JetBrains Mono", monospace;
+
+  /* Base neutrals — surfaces, text, structure */
+  --color-retroWhite: #ffffff;
+  --color-retroBlack: #000000;
+  --color-retroOrange: #ff6a00;
+  --color-retroYellow: #facc15;
+  --color-retroPink: #ff70a6;
+  --color-retroBg: #000000;
+  --color-retroBgAlt: #09090b;
+
+  --border-3: 3px;
+
+  --shadow-brutal-sm: 2px 2px 0px 0px #000000;
+  --shadow-brutal: 4px 4px 0px 0px #000000;
+  --shadow-brutal-lg: 7px 7px 0px 0px #000000;
+}
+
+/* Custom utility classes */
+.font-anton {
+  font-family: "Anton", "Bebas Neue", "Inter", sans-serif;
+}
+
+.font-bebas {
+  font-family: "Bebas Neue", "Anton", sans-serif;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", "Playfair Display", Georgia, serif;
+}
+
+/* Light Mode graph paper grid (legacy support, unified to dark) */
+.bg-paper-grid {
+  background-color: #000000;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html,
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #000000;
+  color: #ffffff;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accessibility: respect user motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

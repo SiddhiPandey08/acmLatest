@@ -1,0 +1,104 @@
+@keyframes pixelAssemble {
+  0% {
+    opacity: 0;
+    transform: scale(0.1) translateY(1.5px);
+    fill: #38bdf8;
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.22) translateY(0);
+    fill: #ff6a00;
+  }
+  75% {
+    opacity: 0.9;
+    transform: scale(0.92);
+    fill: #38bdf8;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    fill: #ffffff;
+  }
+}
+
+@keyframes pixelFlicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.55;
+  }
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes pixelZoomScatter {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  35% {
+    opacity: 0.95;
+    transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25)) scale(1.35);
+    fill: #38bdf8;
+  }
+  70% {
+    opacity: 0.55;
+    transform: translate(calc(var(--dx) * 0.65), calc(var(--dy) * 0.65)) scale(0.75);
+    fill: #ff6a00;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.15);
+  }
+}
+
+@keyframes letterPixelStep {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.85);
+    filter: blur(3px);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-2px) scale(1.06);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.pixel-cell-enter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    pixelAssemble 0.44s cubic-bezier(0.22, 1, 0.36, 1) both,
+    pixelFlicker 2.2s steps(2, end) infinite;
+}
+
+.pixel-cell-exit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pixelZoomScatter 0.72s cubic-bezier(0.45, 0, 0.85, 0.5) forwards;
+}
+
+.side-letter-enter {
+  display: inline-block;
+  animation: letterPixelStep 0.38s steps(4, end) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-cell-enter,
+  .pixel-cell-exit,
+  .side-letter-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
