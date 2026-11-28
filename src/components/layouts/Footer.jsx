@@ -42,7 +42,7 @@ function ModularSigaiWordmark() {
         <polygon
           points="154,154 42,154 42,98 98,98 98,42 154,42"
           transform="translate(26, 26)"
-          fill="#0ea5c6"
+          fill="#ff70a6"
           stroke="#000000"
           strokeWidth="3"
           strokeLinejoin="round"
@@ -53,67 +53,67 @@ function ModularSigaiWordmark() {
 
       {/* Main Interlocking Modular Blocks: S - I - G - A - I */}
       <g transform="translate(232, 16)" stroke="#000000" strokeWidth="3.2" strokeLinejoin="round">
-        {/* BLOCK 1: 'S' (Candy Pink + Lavender Slot Accents) */}
+        {/* BLOCK 1: 'S' (Punchy Pink + Obsidian Cutout Accents) */}
         <g>
-          <rect x="0" y="0" width="184" height="188" rx="18" fill="#f59be0" />
+          <rect x="0" y="0" width="184" height="188" rx="18" fill="#ff70a6" />
           {/* Inner stepped 'S' cutouts */}
-          <rect x="44" y="42" width="140" height="32" rx="4" fill="#9b7be6" />
-          <rect x="0" y="114" width="140" height="32" rx="4" fill="#9b7be6" />
+          <rect x="44" y="42" width="140" height="32" rx="4" fill="#18181b" />
+          <rect x="0" y="114" width="140" height="32" rx="4" fill="#18181b" />
           {/* Interlocking right puzzle tab */}
-          <circle cx="184" cy="48" r="14" fill="#f59be0" />
-          <circle cx="184" cy="144" r="14" fill="#f59be0" />
+          <circle cx="184" cy="48" r="14" fill="#ff70a6" />
+          <circle cx="184" cy="144" r="14" fill="#ff70a6" />
           {/* Bolt details */}
           <circle cx="24" cy="24" r="5" fill="#000000" />
           <circle cx="24" cy="164" r="5" fill="#000000" />
         </g>
 
-        {/* BLOCK 2: 'I' (Signal Red-Orange + Dark Cutout Notches) */}
+        {/* BLOCK 2: 'I' (Signal Vibrant Orange + Dark Cutout Notches) */}
         <g transform="translate(184, 0)">
-          <rect x="0" y="0" width="176" height="188" fill="#f42c11" />
+          <rect x="0" y="0" width="176" height="188" fill="#ff6a00" />
           {/* Bold 'I' negative spaces left & right */}
           <rect x="0" y="44" width="54" height="100" rx="4" fill="#000000" />
           <rect x="122" y="44" width="54" height="100" rx="4" fill="#000000" />
           {/* Puzzle connector tabs into 'G' */}
-          <circle cx="176" cy="48" r="14" fill="#f42c11" />
-          <circle cx="176" cy="144" r="14" fill="#f42c11" />
+          <circle cx="176" cy="48" r="14" fill="#ff6a00" />
+          <circle cx="176" cy="144" r="14" fill="#ff6a00" />
           <circle cx="150" cy="22" r="5.5" fill="#000000" />
           <circle cx="150" cy="166" r="5.5" fill="#000000" />
         </g>
 
-        {/* BLOCK 3: 'G' (Warm Amber Yellow + Ochre Recesses) */}
+        {/* BLOCK 3: 'G' (Warm Amber Yellow + Dark Recesses) */}
         <g transform="translate(360, 0)">
-          <rect x="0" y="0" width="196" height="188" fill="#f8b922" />
+          <rect x="0" y="0" width="196" height="188" fill="#facc15" />
           {/* Inner 'G' geometric channel */}
-          <rect x="52" y="46" width="144" height="34" rx="4" fill="#a16207" />
-          <rect x="52" y="46" width="38" height="98" rx="4" fill="#a16207" />
+          <rect x="52" y="46" width="144" height="34" rx="4" fill="#18181b" />
+          <rect x="52" y="46" width="38" height="98" rx="4" fill="#18181b" />
           <rect x="108" y="96" width="88" height="28" rx="4" fill="#000000" />
           {/* Interlocking right puzzle tabs */}
-          <circle cx="196" cy="48" r="14" fill="#f8b922" />
-          <circle cx="196" cy="144" r="14" fill="#f8b922" />
+          <circle cx="196" cy="48" r="14" fill="#facc15" />
+          <circle cx="196" cy="144" r="14" fill="#facc15" />
           <circle cx="24" cy="24" r="5" fill="#000000" />
           <circle cx="24" cy="164" r="5" fill="#000000" />
         </g>
 
-        {/* BLOCK 4: 'A' (Neon Rose-Pink + Cobalt Cutouts) */}
+        {/* BLOCK 4: 'A' (Punchy Pink + Obsidian Cutouts) */}
         <g transform="translate(556, 0)">
-          <rect x="0" y="0" width="196" height="188" fill="#f59be0" />
+          <rect x="0" y="0" width="196" height="188" fill="#ff70a6" />
           {/* Upper window + lower arch of 'A' */}
-          <rect x="54" y="40" width="88" height="44" rx="6" fill="#2563eb" />
+          <rect x="54" y="40" width="88" height="44" rx="6" fill="#18181b" />
           <rect x="54" y="122" width="88" height="66" rx="4" fill="#000000" />
           {/* Puzzle tab into final 'I' */}
-          <circle cx="196" cy="94" r="15" fill="#f59be0" />
-          <circle cx="164" cy="22" r="5" fill="#38bdf8" />
-          <circle cx="178" cy="22" r="5" fill="#38bdf8" />
+          <circle cx="196" cy="94" r="15" fill="#ff70a6" />
+          <circle cx="164" cy="22" r="5" fill="#facc15" />
+          <circle cx="178" cy="22" r="5" fill="#facc15" />
         </g>
 
-        {/* BLOCK 5: 'I' (Cerulean Teal End Block) */}
+        {/* BLOCK 5: 'I' (Signal Orange End Block) */}
         <g transform="translate(752, 0)">
           <path
             d="M 0 0 H 158 Q 204 0 204 48 V 140 Q 204 188 158 188 H 0 Z"
-            fill="#0ea5c6"
+            fill="#ff6a00"
           />
-          <rect x="0" y="44" width="58" height="100" rx="6" fill="#075985" />
-          <rect x="146" y="44" width="58" height="100" rx="6" fill="#075985" />
+          <rect x="0" y="44" width="58" height="100" rx="6" fill="#18181b" />
+          <rect x="146" y="44" width="58" height="100" rx="6" fill="#18181b" />
           <circle cx="128" cy="24" r="5.5" fill="#000000" />
           <circle cx="128" cy="164" r="5.5" fill="#000000" />
         </g>
@@ -172,21 +172,21 @@ export default function Footer() {
 
           {/* Signal Dots along the Dashed Grid */}
           <circle cx="90" cy="46" r="4.5" fill="#ff6a00" />
-          <circle cx="170" cy="192" r="4.5" fill="#38bdf8" />
+          <circle cx="170" cy="192" r="4.5" fill="#ff70a6" />
           <circle cx="592" cy="150" r="4.5" fill="#ff6a00" />
-          <circle cx="808" cy="220" r="4.5" fill="#ff6a00" />
+          <circle cx="808" cy="220" r="4.5" fill="#facc15" />
 
-          {/* Left Geometric Purple/Orange Pinwheel Accent */}
+          {/* Left Geometric Pink/Orange Pinwheel Accent */}
           <g transform="translate(230, 34)">
-            <rect x="0" y="0" width="44" height="44" fill="#9b7be6" />
-            <rect x="8" y="8" width="28" height="28" fill="#ff5a1f" />
+            <rect x="0" y="0" width="44" height="44" fill="#ff70a6" />
+            <rect x="8" y="8" width="28" height="28" fill="#ff6a00" />
             <rect x="16" y="16" width="12" height="12" fill="#000000" />
           </g>
 
-          {/* Right Interlocking Cyan/Orange Signal Cluster */}
+          {/* Right Interlocking Yellow/Orange Signal Cluster */}
           <g transform="translate(880, 32)">
-            <circle cx="24" cy="24" r="22" stroke="#0ea5c6" strokeWidth="5" strokeDasharray="8 5" />
-            <rect x="14" y="14" width="20" height="20" fill="#ff5a1f" />
+            <circle cx="24" cy="24" r="22" stroke="#facc15" strokeWidth="5" strokeDasharray="8 5" />
+            <rect x="14" y="14" width="20" height="20" fill="#ff6a00" />
             <rect x="19" y="19" width="10" height="10" fill="#000000" />
           </g>
         </svg>
@@ -242,7 +242,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#38bdf8] shrink-0" />
+                <Mail className="w-4 h-4 text-[#ff70a6] shrink-0" />
                 <a
                   href="mailto:tcetacmsigai@gmail.com"
                   className="hover:text-[#ff6a00] transition-colors"
@@ -272,7 +272,7 @@ export default function Footer() {
                 href="https://www.instagram.com/tcet_acm.sigai?igsh=aHI0aXh4emQ4dmNp"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-[#f59be0] transition-colors"
+                className="hover:text-[#ff70a6] transition-colors"
               >
                 Instagram ↗
               </a>
@@ -288,7 +288,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/company/tcet-acm-sigai"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-[#38bdf8] transition-colors"
+                className="hover:text-[#facc15] transition-colors"
               >
                 LinkedIn ↗
               </a>

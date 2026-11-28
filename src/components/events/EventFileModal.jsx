@@ -131,7 +131,7 @@ function RetroComputerIllustration() {
       aria-label="Vintage computer illustration"
     >
       <rect width="240" height="240" fill="#12141b" />
-      <g stroke="rgba(56,189,248,0.12)" strokeWidth="1">
+      <g stroke="rgba(255,106,0,0.15)" strokeWidth="1">
         <line x1="0" y1="40" x2="240" y2="40" />
         <line x1="0" y1="80" x2="240" y2="80" />
         <line x1="0" y1="120" x2="240" y2="120" />
@@ -390,7 +390,7 @@ export function EventFileContent({ event, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 bg-[#18181b] text-white font-mono text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 hover:bg-[#b92b1e] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-[#18181b] text-white font-mono text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 hover:bg-[#ff6a00] hover:text-black transition-colors cursor-pointer"
               >
                 <span>Close File</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -402,8 +402,8 @@ export function EventFileContent({ event, onClose }) {
 
       {/* Bottom-Left Overlapping Vintage Boarding Pass Ticket Card (Qantas layout from Reference 2) */}
       <div className="relative sm:absolute sm:-bottom-2 sm:left-0 -mt-12 sm:mt-0 z-30 w-full max-w-[335px] mx-auto sm:mx-0 bg-[#f2ede0] text-[#111113] rounded-md shadow-[0_18px_42px_rgba(0,0,0,0.6)] border border-black/20 overflow-hidden flex sm:-rotate-1">
-        {/* Red-Orange Left Vertical Ribbon */}
-        <div className="w-7 bg-[#b92b1e] text-white flex items-center justify-center shrink-0">
+        {/* Vibrant Orange Left Vertical Ribbon */}
+        <div className="w-7 bg-[#ff6a00] text-black flex items-center justify-center shrink-0">
           <span className="-rotate-90 whitespace-nowrap font-mono text-[9px] font-extrabold uppercase tracking-[0.22em]">
             SIGAI PASS
           </span>
@@ -413,7 +413,7 @@ export function EventFileContent({ event, onClose }) {
         <div className="flex-1 p-3 space-y-2">
           <div className="flex items-start justify-between gap-2 border-b border-black/15 pb-1.5">
             <div>
-              <div className="font-sans text-[10px] font-black uppercase tracking-tight text-[#b92b1e]">
+              <div className="font-sans text-[10px] font-black uppercase tracking-tight text-[#ff6a00]">
                 TCET ACM SIGAI
               </div>
               <div className="font-mono text-[9.5px] font-bold uppercase text-black/80 truncate max-w-[155px]">

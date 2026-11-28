@@ -404,23 +404,19 @@ export function NewsletterTypewriter() {
     <section
       ref={stageRef}
       aria-label="Subscribe to Newsletter"
-      className="relative w-full min-h-screen flex flex-col bg-[#f5efe1] overflow-hidden"
+      className="relative w-full min-h-screen flex flex-col bg-[#000000] border-t border-white/10 overflow-hidden"
     >
       <div className="w-full flex-1 flex flex-col">
-        {/* Split Two-Tone Background: Deep Rust-Red Top (56%) + Warm Cream Paper Bottom (44%) */}
+        {/* Unified Pure Black Editorial Background with Subtle Circuit Guide Lines */}
         <motion.div
           style={{
             scale: newsletterScale,
             opacity: newsletterOpacity,
           }}
-          className="relative w-full flex-1 min-h-screen flex flex-col justify-center origin-bottom overflow-hidden"
+          className="relative w-full flex-1 min-h-screen flex flex-col justify-center origin-bottom overflow-hidden bg-[#000000]"
         >
         <div
-          className="absolute inset-x-0 top-0 h-[56%] bg-[#9e1d0b]"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-[44%] bg-[#f5efe1]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/[0.04] via-transparent to-transparent pointer-events-none"
           aria-hidden="true"
         />
 
@@ -428,7 +424,7 @@ export function NewsletterTypewriter() {
           {/* LEFT COLUMN: Continuous Typed Paper Roll + Yellow Vintage Typewriter */}
           <div className="lg:col-span-6 flex flex-col items-center">
             {/* Typed Paper Strip Emerging Out of the Platen */}
-            <div className="relative w-[84%] max-w-[330px] bg-[#f8f4e8] text-[#17171a] shadow-[10px_8px_22px_rgba(0,0,0,0.28)] border-x border-black/10 -mb-3 z-10">
+            <div className="relative w-[84%] max-w-[330px] bg-[#f8f4e8] text-[#17171a] shadow-[10px_8px_22px_rgba(0,0,0,0.65)] border-x border-black/20 -mb-3 z-10">
               {/* Segment 1: Editorial Intro */}
               <div className="px-5 sm:px-6 pt-6 pb-5 border-b-2 border-dashed border-[#17171a]/75">
                 <p className="font-sans text-xs sm:text-[13px] font-extrabold leading-snug text-[#09090b]">
@@ -446,14 +442,14 @@ export function NewsletterTypewriter() {
               {/* Segment 2: Live Typed Subscriber Name Paper Preview */}
               <div className="px-5 sm:px-6 py-5 border-b-2 border-dashed border-[#17171a]/75 min-h-[124px] flex flex-col justify-between bg-[#fbf8ef]">
                 <div>
-                  <div className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#9e1d0b]">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#ff6a00]">
                     SUBSCRIBER ROLL // LIVE PRINT
                   </div>
                   <div className="mt-2 font-mono text-base sm:text-lg font-bold tracking-tight text-[#09090b] break-words">
                     {name ? (
                       <span>
                         {name}
-                        <span className="inline-block w-2 h-4 ml-1 align-middle bg-[#9e1d0b] animate-pulse" />
+                        <span className="inline-block w-2 h-4 ml-1 align-middle bg-[#ff6a00] animate-pulse" />
                       </span>
                     ) : (
                       <span className="text-black/35 italic">
@@ -490,31 +486,32 @@ export function NewsletterTypewriter() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Split Typography Headline + Newsletter Form */}
-          <div className="lg:col-span-6 flex flex-col justify-between h-full gap-10 lg:gap-12">
-            {/* Top Half on Rust Red: Bold Stacked Headline */}
-            <div className="pt-2 lg:pt-10">
-              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#f5efe1]/80 mb-3">
-                TCET ACM SIGAI · NEWSLETTER
+          {/* RIGHT COLUMN: Split Typography Headline + Newsletter Form on Pure Black */}
+          <div className="lg:col-span-6 flex flex-col justify-between h-full gap-8 lg:gap-10">
+            {/* Top: Bold Stacked Headline in White + Vibrant Orange */}
+            <div className="pt-2 lg:pt-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-white/60 mb-3 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#ff6a00]" />
+                <span>TCET ACM SIGAI · NEWSLETTER</span>
               </p>
               <h2 className="font-sans font-black uppercase tracking-[-0.04em] leading-[0.9] text-4xl sm:text-5xl xl:text-[58px]">
-                <span className="block text-[#f5efe1]">WE TYPE THE FUTURE</span>
-                <span className="block text-[#09090b] mt-1">
+                <span className="block text-white">WE TYPE THE FUTURE</span>
+                <span className="block text-[#ff6a00] mt-1">
                   IN YOUR INBOX.
                 </span>
               </h2>
             </div>
 
-            {/* Bottom Half on Cream Paper: Clean Interactive Form */}
+            {/* Bottom: Clean Interactive Form in Matte Obsidian with Brutalist Border & Shadow */}
             <form
               onSubmit={handleSubmit}
-              className="bg-[#faf7ee] border-2 border-[#09090b] p-5 sm:p-7 shadow-[8px_8px_0px_#09090b] space-y-4"
+              className="bg-[#09090b] border border-white/20 p-5 sm:p-7 shadow-[8px_8px_0px_#ff6a00] space-y-4"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#9e1d0b]">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff6a00]">
                   ISSUE YOUR DISPATCH TICKET
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-black/50">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
                   PRESS ENTER OR CLICK SUBSCRIBE
                 </span>
               </div>
@@ -523,7 +520,7 @@ export function NewsletterTypewriter() {
                 <div>
                   <label
                     htmlFor="newsletter-name"
-                    className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#09090b] mb-1.5"
+                    className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/80 mb-1.5"
                   >
                     Your Name *
                   </label>
@@ -534,14 +531,14 @@ export function NewsletterTypewriter() {
                     value={name}
                     onChange={handleNameChange}
                     placeholder="e.g. Aarav Sharma"
-                    className="w-full bg-white border border-black/30 focus:border-[#9e1d0b] px-3.5 py-2.5 font-mono text-xs text-[#09090b] placeholder:text-black/35 outline-none transition-colors"
+                    className="w-full bg-[#141416] border border-white/20 focus:border-[#ff6a00] px-3.5 py-2.5 font-mono text-xs text-white placeholder:text-white/30 outline-none transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="newsletter-email"
-                    className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#09090b] mb-1.5"
+                    className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-white/80 mb-1.5"
                   >
                     Email Address
                   </label>
@@ -551,14 +548,14 @@ export function NewsletterTypewriter() {
                     value={email}
                     onChange={handleEmailChange}
                     placeholder="you@tcetmumbai.in"
-                    className="w-full bg-white border border-black/30 focus:border-[#9e1d0b] px-3.5 py-2.5 font-mono text-xs text-[#09090b] placeholder:text-black/35 outline-none transition-colors"
+                    className="w-full bg-[#141416] border border-white/20 focus:border-[#ff6a00] px-3.5 py-2.5 font-mono text-xs text-white placeholder:text-white/30 outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#9e1d0b] hover:bg-[#09090b] text-[#faf7ee] font-mono text-xs font-bold uppercase tracking-[0.18em] px-6 py-3.5 transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#ff6a00] hover:bg-white hover:text-black text-black font-mono text-xs font-black uppercase tracking-[0.18em] px-6 py-3.5 transition-colors cursor-pointer shadow-[3px_3px_0px_#000000]"
               >
                 <span>Subscribe &amp; Print Ticket</span>
                 <ArrowRight className="w-4 h-4" />
