@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
 import { BoundaryPullIndicators } from "../components/ui/BoundaryPullIndicators";
+import { useBoundaryScrollNav } from "../hooks/useBoundaryScrollNav";
 
 /* ──────────────────────────────────────────────
-   Tejas Magazine Archive — Front Cover Data
+   Tejas Magazine Archive — Complete Edition Data
    ────────────────────────────────────────────── */
 const MAGAZINES = [
   {
@@ -107,275 +107,208 @@ const MAGAZINES = [
 ];
 
 /* ──────────────────────────────────────────────
-   Glossy macOS-Style Butter-Yellow Folder Icon (Matching Tejas Digital)
+   Scalloped Wavy Arch Divider
    ────────────────────────────────────────────── */
-function YellowFolderIcon({ className = "w-16 h-12" }) {
+function ScallopedArchDivider() {
+  const scallops = Array.from({ length: 28 }, (_, i) => {
+    const startX = i * 50;
+    const midX = startX + 25;
+    const endX = startX + 50;
+    return `Q ${midX},2 ${endX},22`;
+  }).join(" ");
+
   return (
-    <svg
-      viewBox="0 0 96 76"
-      className={`${className} drop-shadow-[0_10px_20px_rgba(245,234,109,0.22)]`}
+    <div
+      className="relative w-full max-w-6xl mx-auto overflow-hidden select-none py-1"
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="folderTabGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#f3e568" />
-          <stop offset="100%" stopColor="#d8c338" />
-        </linearGradient>
-        <linearGradient id="folderFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#fbf28d" />
-          <stop offset="100%" stopColor="#ead54a" />
-        </linearGradient>
-      </defs>
-      {/* Back Tab Layer */}
-      <path
-        d="M6 12 C6 7, 10 4, 15 4 H36 C40 4, 43 7, 46 11 L49 14 H84 C88 14, 92 18, 92 22 V62 C92 67, 88 71, 83 71 H13 C8 71, 4 67, 4 62 V14 Z"
-        fill="url(#folderTabGrad)"
-      />
-      {/* Front Pocket Layer */}
-      <rect
-        x="4"
-        y="20"
-        width="88"
-        height="51"
-        rx="8"
-        fill="url(#folderFrontGrad)"
-        stroke="#fef9c3"
-        strokeWidth="1"
-      />
-    </svg>
+      <svg
+        viewBox="0 0 1400 32"
+        className="w-full h-5 sm:h-7 block text-white/35"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path
+          d={`M 0,22 ${scallops}`}
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <circle cx="25" cy="4" r="2.2" fill="#ff6a00" />
+        <circle cx="700" cy="4" r="2.5" fill="#facc15" />
+        <circle cx="1375" cy="4" r="2.2" fill="#ff70a6" />
+      </svg>
+    </div>
   );
 }
 
 /* ──────────────────────────────────────────────
-   Front-Cover Magazine Card inside "Tejas Digital" Folder
+   Individual Magazine Cover Card in the Curved Arc
    ────────────────────────────────────────────── */
-function FrontCoverCard({ mag }) {
+function ArcMagazineCard({ mag, isActive, onClick }) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <a
-      href={mag.bookLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Read ${mag.title} (${mag.year})`}
-      className="group flex flex-col items-start text-left outline-none cursor-pointer"
+    <motion.div
+      layout
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      aria-label={`${mag.title} (${mag.year}) - ${isActive ? "Click to open reader" : "Click to focus"
+        }`}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      className={`group relative rounded-2xl overflow-hidden cursor-pointer select-none outline-none ${isActive
+          ? "border-2 border-[#ff6a00] shadow-[0_22px_55px_rgba(255,106,0,0.42)]"
+          : "border-2 border-white/20 hover:border-white/50 shadow-[0_14px_35px_rgba(0,0,0,0.75)]"
+        }`}
+      style={{
+        width: "clamp(120px, 16vw, 185px)",
+        aspectRatio: "3 / 4.15",
+        backgroundColor: mag.fallbackBg,
+      }}
     >
-      {/* Portrait Front Cover */}
-      <div
-        className="relative w-full aspect-[3/4] rounded-[3px] overflow-hidden shadow-[0_8px_20px_rgba(0,0,0,0.24)] border border-black/15 transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] group-hover:shadow-[0_18px_34px_rgba(0,0,0,0.34)]"
-        style={{ backgroundColor: mag.fallbackBg }}
-      >
-        {!imgError ? (
-          <img
-            src={mag.image.url}
-            alt={`${mag.title} front cover`}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={() => setImgError(true)}
-            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
-          />
-        ) : (
-          <div
-            className="w-full h-full p-3 sm:p-4 flex flex-col justify-between"
-            style={{ backgroundColor: mag.fallbackBg, color: mag.fallbackInk }}
-          >
-            <div className="flex justify-between items-center font-mono text-[8px] tracking-widest uppercase opacity-80">
-              <span>SIGAI</span>
-              <span>{mag.year}</span>
-            </div>
-            <div>
-              <p className="font-mono text-[8px] uppercase tracking-wider opacity-75 mb-1">
-                {mag.editionTag}
-              </p>
-              <div className="font-sans font-black text-base sm:text-lg leading-tight uppercase">
-                {mag.title}
-              </div>
+      {!imgError ? (
+        <img
+          src={mag.image.url}
+          alt={`${mag.title} cover`}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setImgError(true)}
+          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <div
+          className="w-full h-full p-4 flex flex-col justify-between text-left"
+          style={{ backgroundColor: mag.fallbackBg, color: mag.fallbackInk }}
+        >
+          <div className="font-mono text-[9px] font-bold uppercase tracking-widest opacity-80">
+            TCET SIGAI
+          </div>
+          <div>
+            <p className="font-mono text-[8px] uppercase tracking-wider opacity-75 mb-1">
+              {mag.editionTag}
+            </p>
+            <div className="font-sans font-black text-base sm:text-lg leading-tight uppercase">
+              {mag.title}
             </div>
           </div>
-        )}
+          <div className="font-mono text-[9px] uppercase tracking-widest opacity-75">
+            {mag.year}
+          </div>
+        </div>
+      )}
 
-        {/* Hover Read Badge */}
-        <span className="pointer-events-none absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1 rounded-full bg-black/85 text-white px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-wider shadow">
-          <span>Open</span>
-          <ArrowUpRight className="w-3 h-3" />
-        </span>
-      </div>
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.08] to-transparent"
+        aria-hidden="true"
+      />
 
-      {/* Magazine Title & Year Caption */}
-      <div className="mt-2 leading-tight text-[#7f1d1d]">
-        <div
-          className="text-xs sm:text-[13px] font-bold tracking-[-0.01em] group-hover:underline underline-offset-2"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-        >
+      {isActive && (
+        <div className="absolute top-2 left-2 right-2 flex items-center justify-between z-10 pointer-events-none">
+          <span className="bg-[#ff6a00] text-black font-mono text-[9px] font-black uppercase px-2 py-0.5 rounded-[2px] shadow-[2px_2px_0px_#000000]">
+            ACTIVE
+          </span>
+          <span className="bg-black/80 backdrop-blur-sm text-white font-mono text-[9px] font-bold px-2 py-0.5 rounded-[2px] border border-white/20">
+            {mag.year}
+          </span>
+        </div>
+      )}
+
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2.5 pt-6 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
+        <span className="font-mono text-[9.5px] font-bold uppercase text-white tracking-wider truncate max-w-[80%]">
           {mag.title}
-        </div>
-        <div
-          className="text-[11px] text-[#7f1d1d]/80"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-        >
-          ({mag.year})
-        </div>
+        </span>
+        <ArrowUpRight className="w-3.5 h-3.5 text-[#ff6a00] shrink-0" />
       </div>
-    </a>
+    </motion.div>
   );
 }
 
 /* ──────────────────────────────────────────────
-   Publications Page — Folder Scroll-Up Transition into Tejas Digital
+   Main Publications Page — Tejas Digital Section
    ────────────────────────────────────────────── */
 export default function Publications() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const initialProgress =
-    location.state?.scrollToBottom || location.state?.fromNext ? 1 : 0;
+  const [activeIndex, setActiveIndex] = useState(7);
+  const activeMag = MAGAZINES[activeIndex] || MAGAZINES[0];
 
-  const [progressRatio, setProgressRatio] = useState(initialProgress);
-  const [topPull, setTopPull] = useState(0);
-  const [bottomPull, setBottomPull] = useState(0);
-
-  const progressRef = useRef(initialProgress);
-  const rawProgress = useMotionValue(initialProgress);
-  const smoothProgress = useSpring(rawProgress, {
-    stiffness: 170,
-    damping: 26,
-    mass: 0.45,
+  const { topPull, bottomPull } = useBoundaryScrollNav({
+    prevTo: "/blogs",
+    prevState: { fromNext: true, transitionDir: "up" },
+    nextTo: "/team",
+    nextState: { transitionDir: "down" },
   });
 
-  // 1. Upper Hero Elements float upward & fade out while scroll increases
-  const heroUpperY = useTransform(smoothProgress, [0, 0.58], [0, -90]);
-  const heroUpperOpacity = useTransform(smoothProgress, [0, 0.45], [1, 0]);
+  const handlePrev = useCallback(() => {
+    setActiveIndex((prev) => (prev > 0 ? prev - 1 : MAGAZINES.length - 1));
+  }, []);
 
-  // 2. Bottom Blue Folder Pocket rises UP toward center before handing off to open folder
-  const heroPocketY = useTransform(smoothProgress, [0, 0.6], ["0%", "-38%"]);
-  const heroPocketOpacity = useTransform(smoothProgress, [0.22, 0.56], [1, 0]);
-
-  // 3. Tejas Digital Yellow Folder scrolls cleanly UP from below into dead center!
-  const folderCenterY = useTransform(smoothProgress, [0.18, 0.88], ["46%", "0%"]);
-  const folderScale = useTransform(smoothProgress, [0.18, 0.88], [0.84, 1]);
-  const folderOpacity = useTransform(smoothProgress, [0.22, 0.65], [0, 1]);
+  const handleNext = useCallback(() => {
+    setActiveIndex((prev) => (prev < MAGAZINES.length - 1 ? prev + 1 : 0));
+  }, []);
 
   useEffect(() => {
-    let startAcc = 0;
-    let endAcc = 0;
-    let navigating = false;
-    let decayTimer = null;
-    let touchStartY = null;
-    const mountTime = performance.now();
-
-    const SCROLL_SPAN = 420;
-    const EXIT_THRESHOLD = 36;
-
-    const scheduleExitDecay = () => {
-      if (decayTimer) clearTimeout(decayTimer);
-      decayTimer = setTimeout(() => {
-        if (!navigating) {
-          startAcc = 0;
-          endAcc = 0;
-          setTopPull(0);
-          setBottomPull(0);
-        }
-      }, 360);
-    };
-
-    const applyDelta = (delta) => {
-      if (navigating || !delta) return;
-      if (performance.now() - mountTime < 180) return;
-
-      const cur = progressRef.current;
-
-      if (delta < 0 && cur <= 0.005) {
-        endAcc = 0;
-        setBottomPull(0);
-        startAcc = Math.min(EXIT_THRESHOLD, startAcc + Math.abs(delta));
-        setTopPull(startAcc / EXIT_THRESHOLD);
-        scheduleExitDecay();
-
-        if (startAcc >= EXIT_THRESHOLD) {
-          navigating = true;
-          navigate("/blogs", {
-            state: { fromNext: true, transitionDir: "up" },
-          });
-        }
-        return;
-      }
-
-      if (delta > 0 && cur >= 0.995) {
-        startAcc = 0;
-        setTopPull(0);
-        endAcc = Math.min(EXIT_THRESHOLD, endAcc + delta);
-        setBottomPull(endAcc / EXIT_THRESHOLD);
-        scheduleExitDecay();
-
-        if (endAcc >= EXIT_THRESHOLD) {
-          navigating = true;
-          navigate("/team", { state: { transitionDir: "down" } });
-        }
-        return;
-      }
-
-      if (startAcc > 0 || endAcc > 0) {
-        startAcc = 0;
-        endAcc = 0;
-        setTopPull(0);
-        setBottomPull(0);
-      }
-
-      const next = Math.max(0, Math.min(1, cur + delta / SCROLL_SPAN));
-      progressRef.current = next;
-      rawProgress.set(next);
-      setProgressRatio(next);
-    };
-
-    const onWheel = (e) => {
-      e.preventDefault();
-      applyDelta(e.deltaY);
-    };
-
-    const onTouchStart = (e) => {
-      touchStartY = e.touches[0].clientY;
-    };
-
-    const onTouchMove = (e) => {
-      if (touchStartY === null) return;
-      e.preventDefault();
-      const dy = touchStartY - e.touches[0].clientY;
-      touchStartY = e.touches[0].clientY;
-      applyDelta(dy * 1.6);
-    };
-
-    const onKeyDown = (e) => {
-      if (e.key === "ArrowDown" || e.key === "PageDown") {
+    const onKey = (e) => {
+      if (e.key === "ArrowLeft") {
         e.preventDefault();
-        applyDelta(140);
-      } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        handlePrev();
+      } else if (e.key === "ArrowRight") {
         e.preventDefault();
-        applyDelta(-140);
+        handleNext();
+      } else if (e.key === "Enter" && !e.target.closest("button, a")) {
+        window.open(activeMag.bookLink, "_blank", "noopener,noreferrer");
       }
     };
 
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeMag.bookLink, handleNext, handlePrev]);
 
-    return () => {
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("keydown", onKeyDown);
-      if (decayTimer) clearTimeout(decayTimer);
+  const getCardTransform = (idx) => {
+    const total = MAGAZINES.length;
+    let diff = (idx - activeIndex) % total;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+
+    const isVisible = Math.abs(diff) <= 3;
+    if (!isVisible) {
+      return {
+        x: diff * 220,
+        y: 220,
+        rotate: diff * 45,
+        scale: 0.5,
+        zIndex: 0,
+        opacity: 0,
+        pointerEvents: "none",
+      };
+    }
+
+    const stepX = 145;
+    const x = diff * stepX;
+    const y = diff === 0 ? -28 : Math.pow(Math.abs(diff), 2) * 22;
+    const rotate = diff * 16.5;
+    const scale = diff === 0 ? 1.08 : Math.max(0.74, 1 - Math.abs(diff) * 0.09);
+    const zIndex = 30 - Math.abs(diff) * 5;
+    const opacity = diff === 0 ? 1 : Math.max(0.65, 1 - Math.abs(diff) * 0.12);
+
+    return {
+      x,
+      y,
+      rotate,
+      scale,
+      zIndex,
+      opacity,
+      pointerEvents: "auto",
     };
-  }, [navigate, rawProgress]);
-
-  const jumpToDigitalFolder = () => {
-    progressRef.current = 1;
-    rawProgress.set(1);
-    setProgressRatio(1);
   };
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-[#000000] text-white relative flex flex-col justify-between">
+    <div className="min-h-screen bg-[#000000] text-white selection:bg-[#ff6a00] selection:text-black flex flex-col justify-between overflow-x-hidden relative">
       <BoundaryPullIndicators
         topPull={topPull}
         bottomPull={bottomPull}
@@ -383,210 +316,132 @@ export default function Publications() {
         nextLabel="Continue to Team"
       />
 
-      {/* Overlapping Stage on Pure Black Ground */}
-      <div className="relative flex-1 w-full overflow-hidden bg-[#000000]">
-        {/* =================================================================
-            1. HERO LAYER — "WHAT'S INSIDE THIS FOLDER" + Wide Bottom Folder
-           ================================================================= */}
-        <div
-          style={{ pointerEvents: progressRatio < 0.45 ? "auto" : "none" }}
-          className="absolute inset-0 z-10 flex flex-col justify-between items-center px-4 sm:px-8 pt-16 sm:pt-20 pb-0 overflow-hidden"
-        >
-          {/* Upper Interface Collage */}
-          <motion.div
-            style={{ y: heroUpperY, opacity: heroUpperOpacity }}
-            className="relative w-full max-w-4xl mx-auto flex flex-col items-center pt-6 sm:pt-10"
-          >
-            {/* Top-Right Floating Yellow Folder */}
-            <div className="hidden sm:block absolute top-0 right-2 md:right-8">
-              <YellowFolderIcon className="w-16 h-12" />
-            </div>
-
-            {/* Giant Two-Line Editorial Heading with Yellow Cursor Pointer */}
-            <div className="relative text-center select-none mt-2 sm:mt-4">
-              <h1 className="font-sans uppercase tracking-[-0.03em] leading-[0.95] text-4xl sm:text-6xl md:text-[72px] text-white">
-                <span className="block font-black">WHAT&apos;S INSIDE</span>
-                <span className="block font-light tracking-[-0.02em] mt-1">
-                  THIS F
-                  <span className="relative inline-block">
-                    O
-                    {/* Yellow Cursor Arrow Overlapping "O" */}
-                    <svg
-                      viewBox="0 0 28 32"
-                      className="w-7 h-8 sm:w-9 sm:h-10 absolute -bottom-3 -right-3 drop-shadow-[0_4px_8px_rgba(0,0,0,0.65)] pointer-events-none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M3 2 L24 17 L14 19 L19 29 L15 31 L10 21 L3 27 Z"
-                        fill="#f5ea6d"
-                        stroke="#09090b"
-                        strokeWidth="2.2"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  LDER
-                </span>
-              </h1>
-            </div>
-
-            {/* Mid-Left Larger Yellow Folder + Right Floating Dropdown Menu */}
-            <div className="relative w-full max-w-2xl mt-6 sm:mt-8 flex items-center justify-between gap-4 px-2 sm:px-6">
-              <div className="shrink-0">
-                <YellowFolderIcon className="w-20 h-16 sm:w-28 sm:h-22" />
-              </div>
-
-              {/* Context Menu Popover */}
-              <div className="w-56 sm:w-64 bg-white text-[#18181b] rounded-xl shadow-[0_20px_45px_rgba(0,0,0,0.65)] overflow-hidden text-left font-sans text-xs sm:text-[13px] border border-white/40">
-                <div className="bg-[#fef08a] text-[#111113] font-medium px-3.5 py-2.5">
-                  Eight Tejas Editions
-                </div>
-                <div className="px-3.5 py-2 border-t border-black/10 text-[#27272a]">
-                  AI Research &amp; Insights
-                </div>
-                <div className="px-3.5 py-2 border-t border-black/10 text-[#27272a]">
-                  2022 – 2025 Archive
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Bottom Butter-Yellow Folder Peeking at Bottom (Identical Design/Color/Width as Tejas Digital) */}
-          <motion.div
-            style={{ y: heroPocketY, opacity: heroPocketOpacity }}
-            onClick={jumpToDigitalFolder}
-            className="relative w-full max-w-[1040px] mx-auto flex flex-col items-stretch cursor-pointer group pt-2"
-          >
-            {/* Identical Top-Left Folder Tab Ear + Smooth Shoulder */}
-            <div className="flex items-end">
-              <div className="relative bg-[#f5ea6d] text-[#881337] rounded-t-2xl px-6 sm:px-8 pt-2.5 pb-1 shadow-[-6px_-6px_24px_rgba(0,0,0,0.4)]">
-                <div className="flex items-baseline gap-2.5 relative">
-                  <svg
-                    viewBox="0 0 36 36"
-                    className="w-7 h-7 sm:w-8 sm:h-8 fill-[#e11d48]/45 absolute -left-2 -top-1 pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    <polygon points="18,0 21,12 31,5 24,15 36,18 24,21 31,31 21,24 18,36 15,24 5,31 12,21 0,18 12,15 5,5 15,12" />
-                  </svg>
-                  <span
-                    className="relative z-10 text-xl sm:text-3xl font-bold tracking-[-0.02em] text-[#881337]"
-                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                  >
-                    Tejas Digital
-                  </span>
-                  <span
-                    className="hidden sm:inline text-[11px] italic text-[#881337]/75"
-                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                  >
-                    (all eight editions)
-                  </span>
-                </div>
-              </div>
-
-              <svg
-                viewBox="0 0 44 38"
-                className="w-9 sm:w-11 h-7 sm:h-[36px] -ml-[1px] block shrink-0"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path d="M0,0 C14,0 24,38 44,38 L0,38 Z" fill="#f5ea6d" />
-              </svg>
-            </div>
-
-            {/* Identical #f5ea6d Butter-Yellow Folder Body Peeking cleanly (No Popping Publications) */}
-            <div className="w-full h-28 sm:h-36 bg-[#f5ea6d] text-[#7f1d1d] rounded-tr-2xl px-6 sm:px-9 py-5 shadow-[0_-10px_36px_rgba(0,0,0,0.55)] border-t border-x border-black/10 flex flex-col items-center justify-center">
-              <span className="font-sans text-xs sm:text-sm font-semibold text-[#881337] tracking-wide">
-                @tcet.acmsigai · Scroll to open Tejas Digital ↓
-              </span>
-            </div>
-          </motion.div>
+      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-12 flex flex-col items-center">
+        <div className="w-full flex items-center justify-between font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white/50 border-b border-white/10 pb-3 mb-6 sm:mb-8">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#facc15]" />
+            <span>CHAPTER III // TEJAS MAGAZINE</span>
+          </div>
+          <span className="hidden sm:inline text-white/40">
+            ALL EIGHT VOLUMES IN ARCHIVE
+          </span>
+          <span className="text-[#ff6a00] font-bold">
+            [ DIGITAL REPOSITORY ]
+          </span>
         </div>
 
-        {/* =================================================================
-            2. TEJAS DIGITAL FOLDER — Matching Width/Color with Taller 4x2 Archive Body
-           ================================================================= */}
-        <motion.div
-          style={{
-            y: folderCenterY,
-            scale: folderScale,
-            opacity: folderOpacity,
-            pointerEvents: progressRatio >= 0.35 ? "auto" : "none",
-          }}
-          className="absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-8 pt-14 sm:pt-16 pb-4 origin-center"
-        >
-          <div className="relative w-full max-w-[1040px] mx-auto">
-            {/* Matching Top-Left Folder Tab Ear + Smooth Shoulder */}
-            <div className="flex items-end">
-              <div className="relative bg-[#f5ea6d] text-[#881337] rounded-t-2xl px-6 sm:px-8 pt-2.5 pb-1 shadow-[-6px_-6px_24px_rgba(0,0,0,0.4)]">
-                <div className="flex items-baseline gap-2.5 relative">
-                  <svg
-                    viewBox="0 0 36 36"
-                    className="w-7 h-7 sm:w-8 sm:h-8 fill-[#e11d48]/45 absolute -left-2 -top-1 pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    <polygon points="18,0 21,12 31,5 24,15 36,18 24,21 31,31 21,24 18,36 15,24 5,31 12,21 0,18 12,15 5,5 15,12" />
-                  </svg>
-                  <h2
-                    className="relative z-10 text-xl sm:text-3xl font-bold tracking-[-0.02em] text-[#881337]"
-                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                  >
-                    Tejas Digital
-                  </h2>
-                  <span
-                    className="hidden sm:inline text-[11px] italic text-[#881337]/75"
-                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                  >
-                    (all eight editions)
-                  </span>
-                </div>
-              </div>
+        <div className="relative w-full max-w-5xl h-[280px] sm:h-[340px] md:h-[390px] flex items-center justify-center overflow-visible select-none my-2 sm:my-4">
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-[#ff6a00]/15 blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
 
-              <svg
-                viewBox="0 0 44 38"
-                className="w-9 sm:w-11 h-7 sm:h-[36px] -ml-[1px] block shrink-0"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path d="M0,0 C14,0 24,38 44,38 L0,38 Z" fill="#f5ea6d" />
-              </svg>
-            </div>
+          <div className="relative w-full h-full flex items-center justify-center">
+            {MAGAZINES.map((mag, idx) => {
+              const diff = (idx - activeIndex) % MAGAZINES.length;
+              const normalizedDiff =
+                diff > MAGAZINES.length / 2
+                  ? diff - MAGAZINES.length
+                  : diff < -MAGAZINES.length / 2
+                    ? diff + MAGAZINES.length
+                    : diff;
+              const isActive = normalizedDiff === 0;
+              const transform = getCardTransform(idx);
 
-            {/* Taller Butter-Yellow Folder Body (Slightly Narrower Horizontal Span, 4x2 Vertical Layout) */}
-            <div className="bg-[#f5ea6d] text-[#7f1d1d] rounded-b-2xl rounded-tr-2xl px-5 sm:px-9 pt-4 sm:pt-5 pb-4 sm:pb-6 shadow-[0_28px_80px_rgba(0,0,0,0.88)] border border-black/10">
-              {/* Top Right Editorial Note */}
-              <div className="flex items-center justify-end mb-3 sm:mb-4">
-                <span
-                  className="text-[11px] sm:text-xs italic text-[#881337]/85"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              return (
+                <motion.div
+                  key={mag.id}
+                  animate={transform}
+                  transition={{
+                    type: "spring",
+                    stiffness: 280,
+                    damping: 28,
+                    mass: 0.6,
+                  }}
+                  className="absolute origin-bottom will-change-transform"
+                  style={{ zIndex: transform.zIndex }}
                 >
-                  -magazines we crafted at sigai-
-                </span>
-              </div>
+                  <ArcMagazineCard
+                    mag={mag}
+                    isActive={isActive}
+                    onClick={() => {
+                      if (isActive) {
+                        window.open(mag.bookLink, "_blank", "noopener,noreferrer");
+                      } else {
+                        setActiveIndex(idx);
+                      }
+                    }}
+                  />
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
 
-              {/* 4x2 Balanced Portrait Grid Giving Taller Folder Proportions */}
-              <div className="max-h-[62vh] sm:max-h-none overflow-y-auto sm:overflow-visible pr-1 sm:pr-0 grid grid-cols-2 sm:grid-cols-4 gap-x-5 sm:gap-x-7 gap-y-4 sm:gap-y-5">
-                {MAGAZINES.map((mag) => (
-                  <div key={mag.id} className="w-full max-w-[138px] mx-auto">
-                    <FrontCoverCard mag={mag} />
-                  </div>
-                ))}
-              </div>
+        <div className="w-full my-2 sm:my-4">
+          <ScallopedArchDivider />
+        </div>
 
-              {/* Bottom Folder Archive Footer */}
-              <div
-                className="mt-5 pt-3 border-t border-[#881337]/20 flex items-center justify-between text-xs text-[#881337]/85 select-none"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              >
-                <span>archive</span>
-                <span className="tracking-[0.25em] text-[#be123c] text-[11px]">
-                  · ✦ ♥ ✿ ·
-                </span>
-                <span>2022–2025</span>
+        <div className="text-center my-2 sm:my-4 select-none max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 mb-2 font-mono text-[10px] sm:text-xs tracking-[0.28em] uppercase text-white/55">
+            <span>TCET ACM SIGAI</span>
+            <span className="text-[#ff6a00]">✦</span>
+            <span>TECHNICAL PUBLICATION ARCHIVE</span>
+          </div>
+
+          <h1 className="font-anton font-black uppercase text-white tracking-[-0.035em] leading-[0.88] text-5xl sm:text-7xl md:text-8xl lg:text-[96px]">
+            TEJAS <span className="text-[#ff6a00]">DIGITAL</span>
+          </h1>
+
+          <p className="mt-2 font-mono text-xs sm:text-sm text-white/65 uppercase tracking-[0.16em]">
+            Click any magazine in the arc to focus · Click active card to launch reader
+          </p>
+        </div>
+
+        <div className="w-full max-w-4xl mx-auto my-4 sm:my-6 p-4 sm:p-5 bg-[#09090b] border border-white/15 rounded-xl shadow-[0_12px_36px_rgba(0,0,0,0.7)] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={handlePrev}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-white/70 hover:text-white px-3.5 py-2 border border-white/20 hover:border-white/50 transition-colors cursor-pointer"
+            aria-label="Previous edition"
+          >
+            <ChevronLeft className="w-4 h-4 text-[#ff6a00]" />
+            <span>PREV</span>
+          </button>
+
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 text-center sm:text-left">
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#facc15]">
+                {activeMag.editionTag} // {activeMag.year}
+              </div>
+              <div className="font-sans font-black text-lg sm:text-xl text-white uppercase tracking-tight">
+                {activeMag.title}
               </div>
             </div>
+
+            <a
+              href={activeMag.bookLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#ff6a00] hover:bg-white hover:text-black text-black font-mono text-xs font-black uppercase tracking-[0.16em] px-5 py-2.5 rounded-[2px] transition-colors cursor-pointer shadow-[3px_3px_0px_#ffffff]"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>LAUNCH FLIPBOOK</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
-        </motion.div>
-      </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-white/70 hover:text-white px-3.5 py-2 border border-white/20 hover:border-white/50 transition-colors cursor-pointer"
+            aria-label="Next edition"
+          >
+            <span>NEXT</span>
+            <ChevronRight className="w-4 h-4 text-[#ff6a00]" />
+          </button>
+        </div>
+      </main>
     </div>
   );
 }

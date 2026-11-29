@@ -6,9 +6,7 @@ import Home from "./pages/Home";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import "./index.css";
 
-const Navbar = lazy(() =>
-  import("./components/layouts/Navbar").then((m) => ({ default: m.Navbar }))
-);
+
 const Footer = lazy(() => import("./components/layouts/Footer.jsx"));
 const PeekingRobot = lazy(() =>
   import("./components/ui/PeekingRobot").then((m) => ({ default: m.PeekingRobot }))
@@ -36,7 +34,6 @@ function AppContent() {
   return (
     <div className="min-h-screen bg-[#000000] text-white selection:bg-[#ff6a00] selection:text-black font-sans">
       <Suspense fallback={null}>
-        <Navbar />
       </Suspense>
       <ScrollToTop />
 

@@ -185,6 +185,19 @@ export const coreTeam = [
   },
 ];
 
+
+export const pastTeam2024_25 = [
+  { name: "Rishikesh Saroj", position: "CP", img: defaultPlaceholderImg },
+  { name: "Ishan Dubey", position: "VCP", img: defaultPlaceholderImg },
+  { name: "Muddadir Shaikh", position: "Secretary", img: defaultPlaceholderImg },
+  { name: "Reva Purohit", position: "Treasurer", img: defaultPlaceholderImg },
+  { name: "Taran Shetty", position: "EM", img: defaultPlaceholderImg },
+  { name: "Anuj Singh", position: "Tech Head", img: defaultPlaceholderImg },
+  { name: "Kartik Bankar", position: "Webm", img: defaultPlaceholderImg },
+  { name: "Aniket Bhaskar", position: "PR Head", img: defaultPlaceholderImg },
+  { name: "Dev Tripathi", position: "Spon Head", img: defaultPlaceholderImg },
+  { name: "Krish Vanani", position: "Creative Head", img: defaultPlaceholderImg },
+];
 export const juniorCoreTeam = [
   {
     name: "Anamika Yadav",
@@ -248,12 +261,11 @@ export const juniorCoreTeam = [
     accentBorder: "border-retroSky",
     badgeTag: "JT CORE",
     bio: "“Strong teams are built through collaboration, trust, and shared purpose.”",
-    linkedin: "https://www.linkedin.com/",
+    linkedin: "https://www.linkedin.com/in/jeni-shah-6a746b205/",
     github: "https://github.com/",
     img: jeniImg,
-  },
+  }
 ];
-
 export function getMemberImage(member) {
   return member.img || defaultPlaceholderImg;
 }

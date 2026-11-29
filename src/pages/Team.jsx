@@ -4,12 +4,14 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  User,
   X,
 } from "lucide-react";
 import {
   facultyMembers,
   coreTeam,
   juniorCoreTeam,
+  pastTeam2024_25,
   getMemberImage,
 } from "../data/teamData";
 import { eventsData } from "../data/eventsData";
@@ -67,6 +69,7 @@ const PAST_TEAMS = [
       "Editorial & Creative",
       "PR & Event Operations",
     ],
+    members: pastTeam2024_25,
   },
   {
     year: "2023–2024",
@@ -618,8 +621,8 @@ function KodakHorizontalFilmStrip({ item, index, onOpen }) {
   const alignClass = isFirst
     ? "w-full pl-2 sm:pl-8 md:pl-12 pr-0"
     : fromLeft
-    ? "w-[94%] sm:w-[86%] lg:w-[82%] mr-auto pl-0"
-    : "w-[94%] sm:w-[86%] lg:w-[82%] ml-auto pr-0";
+      ? "w-[94%] sm:w-[86%] lg:w-[82%] mr-auto pl-0"
+      : "w-[94%] sm:w-[86%] lg:w-[82%] ml-auto pr-0";
 
   const cardInner = (
     <div
@@ -632,13 +635,12 @@ function KodakHorizontalFilmStrip({ item, index, onOpen }) {
           onOpen(item);
         }
       }}
-      className={`group flex-1 min-w-0 overflow-hidden cursor-pointer outline-none shadow-[0_22px_55px_rgba(0,0,0,0.7)] bg-[#0d0d10] border-y border-white/15 transition-transform duration-300 hover:-translate-y-1 ${
-        isFirst
-          ? ""
-          : fromLeft
+      className={`group flex-1 min-w-0 overflow-hidden cursor-pointer outline-none shadow-[0_22px_55px_rgba(0,0,0,0.7)] bg-[#0d0d10] border-y border-white/15 transition-transform duration-300 hover:-translate-y-1 ${isFirst
+        ? ""
+        : fromLeft
           ? "border-r rounded-r-[4px]"
           : "border-l rounded-l-[4px]"
-      }`}
+        }`}
     >
       {/* Top 35mm Sprocket Row */}
       <HorizontalSprocketRail edgeLabel={`► ${frameCode} · KODAK GOLD 200`} />
@@ -797,16 +799,36 @@ function PastYearDetailsModal({ archive, yearEvents, onClose }) {
               <ul className="space-y-1 font-mono text-xs text-white/65">
                 {yearEvents.length > 0
                   ? yearEvents.map((ev) => (
-                      <li key={ev.id || ev.slug} className="truncate">
-                        · {ev.title}
-                      </li>
-                    ))
+                    <li key={ev.id || ev.slug} className="truncate">
+                      · {ev.title}
+                    </li>
+                  ))
                   : archive.highlights.map((item) => (
-                      <li key={item}>· {item}</li>
-                    ))}
+                    <li key={item}>· {item}</li>
+                  ))}
               </ul>
             </div>
           </div>
+          {archive.members && archive.members.length > 0 && (
+            <div className="pt-5 mt-5 border-t border-white/15">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/55 mb-3">
+                TEAM MEMBERS
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                {archive.members.map((m) => (
+                  <div key={m.name} className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center flex-shrink-0">
+                      <User className="w-4 h-4 text-white/60" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-sans text-xs font-semibold text-white truncate">{m.name}</div>
+                      <div className="font-mono text-[10px] text-white/50 uppercase tracking-wide truncate">{m.position}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </motion.div>
       </motion.div>
     </AnimatePresence>
@@ -982,8 +1004,8 @@ export default function Team() {
     () =>
       openedArchive
         ? eventsData
-            .filter((ev) => ev.academicYear === openedArchive.academicKey)
-            .slice(0, 4)
+          .filter((ev) => ev.academicYear === openedArchive.academicKey)
+          .slice(0, 4)
         : [],
     [openedArchive]
   );

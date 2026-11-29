@@ -1,6 +1,5 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { Navbar } from "./components/layouts/Navbar";
 import { MatrixCircuitBackground } from "./components/ui/MatrixCircuitBackground";
 import Home from "./pages/Home";
 import Events from "./pages/Events";
@@ -17,7 +16,6 @@ export default function App() {
       <div className="min-h-screen bg-retroBg text-darkText font-sans selection:bg-retroYellow transition-colors duration-300 relative">
         <MatrixCircuitBackground />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
-          <Navbar />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/events" element={<Events />} />

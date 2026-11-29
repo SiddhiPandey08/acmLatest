@@ -241,7 +241,11 @@ export function EventFileContent({ event, onClose }) {
   }, [event]);
 
   const keyHighlights = useMemo(
-    () => (Array.isArray(event.highlights) ? event.highlights.filter(isMeaningfulValue).slice(0, 3) : []),
+    () => (Array.isArray(event.highlights) ? event.highlights.filter(isMeaningfulValue).slice(0, 5) : []),
+    [event]
+  );
+  const collaborators = useMemo(
+    () => (Array.isArray(event.collaborators) ? event.collaborators.filter(isMeaningfulValue) : []),
     [event]
   );
 
@@ -312,7 +316,7 @@ export function EventFileContent({ event, onClose }) {
         </div>
 
         {/* Left & Flowing Structured Paper Form Fields */}
-        <div className="relative z-10 space-y-5">
+        <div className="relative z-10 space-y-8">
           <div className="font-sans text-xs font-extrabold uppercase tracking-[0.14em] text-[#18181b]">
             TCET ACM SIGAI // {event.academicYear}
           </div>
@@ -330,22 +334,43 @@ export function EventFileContent({ event, onClose }) {
             </div>
           </div>
 
-          {/* Field 2: Key Highlights (2-3 crisp lines) */}
-          {keyHighlights.length > 0 && (
+          {/* Field 2: Highlights & Collaborators */}
+          {(keyHighlights.length > 0 || collaborators.length > 0) && (
             <div>
-              <div className="font-sans text-[10px] font-bold uppercase tracking-[0.14em] text-black/65">
-                KEY HIGHLIGHTS
-              </div>
-              <div
-                className="mt-0.5 text-lg sm:text-[20px] leading-[1.28] text-[#111113] border-b border-black/30 pb-1.5 space-y-0.5"
-                style={{ fontFamily: "'Caveat', 'Instrument Serif', cursive" }}
-              >
-                {keyHighlights.map((hl, idx) => (
-                  <div key={idx} className="truncate sm:whitespace-normal">
-                    • {hl}
+              {keyHighlights.length > 0 && (
+                <div>
+                  <div className="font-sans text-[10px] font-bold uppercase tracking-[0.14em] text-black/65">
+                    KEY HIGHLIGHTS
                   </div>
-                ))}
-              </div>
+                  <div
+                    className="mt-0.5 text-lg sm:text-[20px] leading-[1.28] text-[#111113] border-b border-black/30 pb-1.5 space-y-0.5"
+                    style={{ fontFamily: "'Caveat', 'Instrument Serif', cursive" }}
+                  >
+                    {keyHighlights.map((hl, idx) => (
+                      <div key={idx} className="truncate sm:whitespace-normal">
+                        • {hl}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {collaborators.length > 0 && (
+                <div className="mt-4">
+                  <div className="font-sans text-[10px] font-bold uppercase tracking-[0.14em] text-black/65">
+                    COLLABORATORS
+                  </div>
+                  <div
+                    className="mt-0.5 text-lg sm:text-[20px] leading-[1.28] text-[#111113] border-b border-black/30 pb-1.5 space-y-0.5"
+                    style={{ fontFamily: "'Caveat', 'Instrument Serif', cursive" }}
+                  >
+                    {collaborators.map((col, idx) => (
+                      <div key={idx} className="truncate sm:whitespace-normal">
+                        • {col}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 

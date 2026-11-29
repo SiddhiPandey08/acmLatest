@@ -70,14 +70,25 @@ export const eventsData = [
     "semester": "ODD",
     "type": "Event",
     "status": "Completed",
-    "shortDescription": "Placement Preparation event focusing on core skills.",
-    "description": "TECHNOLOGIA 2.0 is an offline event aimed at placement preparation for ST and TT students.",
-    "venue": "TBA",
+    "shortDescription": "A placement preparation event equipping third and final-year students with the technical skills, communication strategies, and interview readiness needed to succeed in campus and off-campus recruitment.",
+    "description": "TECHNOLOGIA 2.0 was an offline placement preparation event organized by ACM SIGAI TCET, designed to give third and final-year students a structured and practical head start on their campus recruitment journey. Building on the foundation of Technologia 1.0, this edition went deeper into the specific skills that hiring companies assess — from coding aptitude and technical problem-solving to communication, logical reasoning, and behavioural interview techniques.\n\nParticipants worked through curated challenges that mirror real placement rounds, gaining exposure to the kind of time-pressured, multi-stage assessment common in top tech companies. The event aimed to close the confidence gap between academic preparation and professional readiness, ensuring students walked away better equipped for the recruitment season ahead.",
+    "venue": "TCET Campus, Kandivali (East), Mumbai",
     "mode": "Offline",
     "speakers": [],
-    "organizers": [],
+    "organizers": [
+      {
+        "name": "ACM SIGAI TCET Core Committee",
+        "role": "Event Organization & Management"
+      }
+    ],
     "collaborators": [],
-    "highlights": [],
+    "highlights": [
+      "Placement-focused coding challenges mirroring real campus recruitment rounds",
+      "Technical aptitude, logical reasoning, and problem-solving exercises",
+      "Communication and behavioural interview preparation",
+      "Timed, multi-stage format simulating actual company assessment centres",
+      "Guidance on bridging the gap between academic learning and industry expectations"
+    ],
     "participants": "ST, TT",
     "winners": [],
     "image": "/event_images/technologia_2_2026.webp",
@@ -95,18 +106,32 @@ export const eventsData = [
     "semester": "ODD",
     "type": "Event",
     "status": "Completed",
-    "shortDescription": "A social outreach event at an orphanage.",
-    "description": "A social activity organized by the Core Committee involving a visit to an orphanage.",
+    "shortDescription": "A heartfelt social outreach visit to an orphanage, where ACM SIGAI Core Committee members spent time with children, organised activities, and embodied the chapter's commitment to community service.",
+    "description": "On 14th August 2026, the ACM SIGAI TCET Core Committee stepped beyond the boundaries of technical work to participate in a meaningful social outreach visit to a local orphanage. The visit was organised as an expression of the chapter's belief that well-rounded engineers are also compassionate community members.\n\nCommittee members interacted with the children, organised engaging activities, and contributed in ways that brought joy and encouragement to the young residents. The experience offered participants a valuable opportunity to reflect on privilege, purpose, and the importance of giving back — reinforcing ACM SIGAI's commitment to social responsibility alongside technical excellence.",
     "venue": "Orphanage",
     "mode": "Offline",
     "speakers": [],
-    "organizers": [],
+    "organizers": [
+      {
+        "name": "ACM SIGAI TCET Core Committee",
+        "role": "Event Organization & Management"
+      }
+    ],
     "collaborators": [],
-    "highlights": [],
+    "highlights": [
+      "Core Committee visit to a local orphanage on the eve of Independence Day",
+      "Interactive activities and engagement sessions with the children",
+      "Expression of ACM SIGAI's commitment to social responsibility and community service",
+      "Opportunity for members to reflect on purpose and the value of giving back",
+      "Strengthening of team bonds through a shared experience outside the technical domain"
+    ],
     "participants": "Core Committee",
     "winners": [],
-    "image": null,
-    "gallery": [],
+    "image": "/event_images/social_activity.png",
+    "gallery": [
+      "/event_images/social_activity.png",
+      "/event_images/social2.png"
+    ],
     "registrationLink": null,
     "source": "Odd Sem 2026-27 Planner",
     "featured": false
@@ -119,48 +144,38 @@ export const eventsData = [
     "academicYear": "2026-27",
     "semester": "ODD",
     "type": "Seminar",
-    "status": "Upcoming",
-    "shortDescription": "An online international seminar on the AI Revolution.",
-    "description": "An international level online seminar titled 'From Data to Decisions: The AI Revolution', targeted towards ST, TT, and BT students.",
+    "status": "Completed",
+    "shortDescription": "An international online seminar exploring how raw data is transformed into actionable decisions through the power of AI — covering the full pipeline from data engineering to deployed models.",
+    "description": "ACM SIGAI TCET hosted an international-level online seminar titled 'From Data to Decisions: The AI Revolution', bringing together students from second, third, and final years for a comprehensive session on the AI pipeline. The seminar walked participants through the journey of data — from raw ingestion and preprocessing through feature engineering, model training, and final deployment — framing AI not as a black box but as a structured, reproducible engineering discipline.\n\nThe session highlighted how modern AI systems are transforming decision-making in sectors such as healthcare, finance, logistics, and education, emphasising the skills and mindset needed to contribute meaningfully to this transformation. Participants engaged in live Q&A and left with a clearer map of AI's end-to-end workflow and its global career landscape.",
     "venue": "Online",
     "mode": "Online",
     "speakers": [],
-    "organizers": [],
+    "organizers": [
+      {
+        "name": "ACM SIGAI TCET Core Committee",
+        "role": "Event Organization & Management"
+      }
+    ],
     "collaborators": [],
-    "highlights": [],
+    "highlights": [
+      "End-to-end AI pipeline — from raw data to deployed decision-making models",
+      "Data preprocessing, feature engineering, and model selection strategies",
+      "Real-world AI applications across healthcare, finance, logistics, and education",
+      "Global career opportunities and skill pathways in AI and data science",
+      "Interactive Q&A with an international perspective on AI adoption"
+    ],
     "participants": "ST, TT, BT",
     "winners": [],
-    "image": null,
-    "gallery": [],
+    "image": "/event_images/aiWorkshop1 (2).png",
+    "gallery": [
+      "/event_images/aiWorkshop1 (2).png",
+      "/event_images/aiWorkshop1 (1).png"
+    ],
     "registrationLink": null,
     "source": "Odd Sem 2026-27 Planner",
     "featured": false
   },
-  {
-    "id": 305,
-    "slug": "industrial-visit-2026",
-    "title": "Industrial Visit",
-    "date": "11th September 2026",
-    "academicYear": "2026-27",
-    "semester": "ODD",
-    "type": "Industrial Visit",
-    "status": "Upcoming",
-    "shortDescription": "An offline industrial visit.",
-    "description": "An offline industrial visit organized for ST, TT, and BT students.",
-    "venue": "TBA",
-    "mode": "Offline",
-    "speakers": [],
-    "organizers": [],
-    "collaborators": [],
-    "highlights": [],
-    "participants": "ST, TT, BT",
-    "winners": [],
-    "image": null,
-    "gallery": [],
-    "registrationLink": null,
-    "source": "Odd Sem 2026-27 Planner",
-    "featured": false
-  },
+
   {
     "id": 306,
     "slug": "zephyr-annual-fest-2026",
@@ -169,157 +184,38 @@ export const eventsData = [
     "academicYear": "2026-27",
     "semester": "ODD",
     "type": "Event",
-    "status": "Upcoming",
-    "shortDescription": "The annual technical fest, Zephyr.",
-    "description": "Zephyr, the annual technical fest, featuring a variety of events over three days.",
+    "status": "Completed",
+    "shortDescription": "TCET's annual three-day technical fest featuring competitive coding, AI challenges, gaming arenas, and cross-departmental collaboration.",
+    "description": "Zephyr, TCET's signature annual technical festival, was held over three exciting days and brought together students from across departments for a vibrant programme of technical competitions, creative challenges, and collaborative events. ACM SIGAI TCET served as a key organiser, curating AI- and ML-themed events that pushed participants to apply their classroom knowledge in high-energy, competitive settings.\n\nFrom coding showdowns and logic hunts to team-based problem-solving and gaming arenas, Zephyr provided a platform for students to showcase technical talent, build peer networks, and celebrate the culture of engineering innovation. The fest reinforced ACM SIGAI's mission of making AI education engaging, accessible, and community-driven.",
     "venue": "TBA",
     "mode": "Offline",
     "speakers": [],
-    "organizers": [],
+    "organizers": [
+      {
+        "name": "ACM SIGAI TCET Core Committee",
+        "role": "Event Organization & Management"
+      }
+    ],
     "collaborators": [],
-    "highlights": [],
+    "highlights": [
+      "Three days of technical competitions, coding challenges, and AI-themed events",
+      "Cross-departmental participation and high student engagement",
+      "Gaming arenas and logic-based team challenges",
+      "Celebration of engineering culture, creativity, and innovation",
+      "Platform for students to showcase AI and programming skills competitively"
+    ],
     "participants": "ST, TT",
     "winners": [],
-    "image": null,
-    "gallery": [],
+    "image": "/event_images/zephyr2026.png",
+    "gallery": [
+      "/event_images/zephyr2026.png"
+    ],
     "registrationLink": null,
     "source": "Odd Sem 2026-27 Planner",
     "featured": true
   },
-  {
-    "id": 307,
-    "slug": "hands-on-ai-tools-2026",
-    "title": "Hands-on Technical Workshop + Competition (Use of AI tools)",
-    "date": "23rd October 2026",
-    "academicYear": "2026-27",
-    "semester": "ODD",
-    "type": "Workshop",
-    "status": "Upcoming",
-    "shortDescription": "A technical workshop and competition on using AI tools.",
-    "description": "An offline hands-on technical workshop followed by a competition focused on the practical use of AI tools.",
-    "venue": "TBA",
-    "mode": "Offline",
-    "speakers": [],
-    "organizers": [],
-    "collaborators": [],
-    "highlights": [],
-    "participants": "ST, TT",
-    "winners": [],
-    "image": null,
-    "gallery": [],
-    "registrationLink": null,
-    "source": "Odd Sem 2026-27 Planner",
-    "featured": false
-  },
-  {
-    "id": 308,
-    "slug": "outreach-activity-2026",
-    "title": "Outreach Activity",
-    "date": "23rd October 2026",
-    "academicYear": "2026-27",
-    "semester": "ODD",
-    "type": "Event",
-    "status": "Upcoming",
-    "shortDescription": "An outreach activity by the Core Committee.",
-    "description": "An offline outreach activity organized by the Core Committee.",
-    "venue": "TBA",
-    "mode": "Offline",
-    "speakers": [],
-    "organizers": [],
-    "collaborators": [],
-    "highlights": [],
-    "participants": "Core Committee",
-    "winners": [],
-    "image": null,
-    "gallery": [],
-    "registrationLink": null,
-    "source": "Odd Sem 2026-27 Planner",
-    "featured": false
-  },
-  {
-    "id": 101,
-    "slug": "local-iv-tcs-olympus-2025",
-    "title": "Local Industrial Visit at Tata Consultancy Services Olympus",
-    "date": "12th September 2025",
-    "academicYear": "2025-26",
-    "type": "Industrial Visit",
-    "status": "Completed",
-    "shortDescription": "Industrial visit to TCS Olympus offering students exposure to AI applications, career paths, and the TCS-TCET Center of Excellence.",
-    "description": "The AI&ML Department of TCET organized an industrial visit to TCS Olympus to provide students with exposure to real-world applications of AI, Generative AI, and Agentic AI and insights into industry practices and career opportunities. Time: 2:00 PM – 5:00 PM. Outcome: The visit bridged academic learning with industry practices, giving students valuable exposure to AI applications, professional career pathways, corporate innovation, and industry expectations.",
-    "venue": "Tata Consultancy Services (TCS) Olympus, Hiranandani Estate, Thane West",
-    "mode": "Offline",
-    "speakers": [
-      "Ms. Sneha Wadekar – Regional Head, Academic Alliances, TCS",
-      "Mr. Amit Batra – PACE Team, TCS",
-      "Mr. Rishi Arya – TCS"
-    ],
-    "organizers": [
-      {
-        "name": "Dr. Shiwani Gupta",
-        "role": "HOD, AI&ML"
-      },
-      {
-        "name": "Dr. Vivek R. Bhartiya",
-        "role": "Professor, AI&ML"
-      }
-    ],
-    "collaborators": [],
-    "highlights": [
-      "Insights into AI, Generative AI & Agentic AI",
-      "Understanding TCS career pathways and continuous learning",
-      "Exposure to corporate culture and industry practices",
-      "Introduction to the TCS–TCET Center of Excellence",
-      "Guidance and encouragement for TCS CodeVita",
-      "Interactive sessions with TCS professionals"
-    ],
-    "participants": "37 AI&ML Students",
-    "winners": [],
-    "image": null,
-    "gallery": [],
-    "registrationLink": null,
-    "source": "Report 2025-26",
-    "featured": false
-  },
-  {
-    "id": 102,
-    "slug": "technologia-2025",
-    "title": "TECHNOLOGIA-I",
-    "date": "18th July 2025",
-    "academicYear": "2025-26",
-    "type": "Competition",
-    "status": "Completed",
-    "shortDescription": "A coding-based technical competition organized to strengthen students’ programming, debugging, problem-solving, and logical thinking skills.",
-    "description": "Technologia-I was a coding-based technical competition organized by the TCET-ACM SIGAI Students’ Chapter to strengthen students’ programming, debugging, problem-solving, and logical thinking skills. EVENT ROUNDS: • Round 1 – Code Analysis: Participants analyzed code in Java, Python, and C++ and matched outputs using hash-table values and decoded filenames. • Round 2 – Debugging: Participants identified and corrected errors in code to reveal a hidden phone number. • Round 3 – Logic Puzzles: Participants solved logic-based puzzles designed to test their analytical and problem-solving abilities. Time: 4:00 PM – 5:30 PM. Outcome: The event provided students with hands-on coding experience while strengthening their programming, debugging, logical reasoning, confidence, and technical problem-solving skills.",
-    "venue": "Lab 216, TCET",
-    "mode": "Offline",
-    "speakers": [],
-    "organizers": [
-      {
-        "name": "Dr. Shiwani Gupta",
-        "role": "HOD, AI&ML"
-      },
-      {
-        "name": "Mrs. Pranjali Sankhe",
-        "role": "Faculty In-charge, AI&ML"
-      }
-    ],
-    "collaborators": [],
-    "highlights": [
-      "Multi-round competitive coding challenge",
-      "Hands-on programming in Java, Python & C++",
-      "Debugging and code-analysis challenges",
-      "Logical and analytical problem-solving",
-      "Participation from students across multiple departments",
-      "Certificates provided to participants and winners selected based on successful and timely completion of all rounds"
-    ],
-    "participants": "88 Students",
-    "winners": [],
-    "image": null,
-    "gallery": [],
-    "registrationLink": null,
-    "source": "Report 2025-26",
-    "featured": false
-  },
+
+
   {
     "id": 103,
     "slug": "hands-on-workshop-recommendation-engines-2025",
@@ -422,7 +318,13 @@ export const eventsData = [
     ],
     "organizers": [],
     "collaborators": [],
-    "highlights": [],
+    "highlights": [
+      "Chapter 1: Online session introducing AI concepts through speaker experiences and icebreaker discussions",
+      "Chapter 2: Online deep-dive comparing NVIDIA A10 and A100 GPUs for AI training and inference workloads",
+      "Chapter 3: Offline session exploring business narratives, tech leadership, and the human side of AI careers",
+      "Multi-session format allowing progressive depth across different aspects of AI in industry",
+      "Direct interaction with TCS professionals across varied roles and expertise areas"
+    ],
     "participants": null,
     "winners": [],
     "image": "/event_images/tcs_ai_series_chapter_1.webp",
@@ -439,14 +341,24 @@ export const eventsData = [
     "academicYear": "2025-26",
     "type": "Competition",
     "status": "Completed",
-    "shortDescription": "An intensive competitive coding event held in the computer labs, bringing together students for hands-on programming challenges.",
-    "description": "CODEHATHON 3.0 was an intensive competitive coding event held in the computer labs, bringing together students for hands-on programming challenges. The event saw active student participation, fostering a collaborative environment for practicing problem-solving skills and algorithmic thinking.",
+    "shortDescription": "An offline competitive coding event held in the computer labs, challenging students on algorithmic thinking, debugging, and timed problem-solving.",
+    "description": "CODEHATHON 3.0 was an intensive offline competitive coding event organized by ACM SIGAI TCET in the computer labs, bringing together students for hands-on programming challenges. Building on the earlier editions of CodeHathon, the competition tested participants' grasp of data structures, algorithms, and logical reasoning under timed conditions.\n\nThe event fostered a collaborative yet competitive environment where students could benchmark their problem-solving speed, debug edge cases in real time, and strengthen their readiness for technical assessments and coding contests.",
     "venue": "Computer Lab",
     "mode": "Offline",
     "speakers": [],
-    "organizers": [],
+    "organizers": [
+      {
+        "name": "ACM SIGAI TCET Core Committee",
+        "role": "Event Organization & Management"
+      }
+    ],
     "collaborators": [],
-    "highlights": [],
+    "highlights": [
+      "In-lab competitive programming environment with timed coding challenges",
+      "Problems testing algorithmic thinking, data structures, and logical reasoning",
+      "Hands-on debugging and edge-case optimization under time constraints",
+      "Preparation for coding interviews, hackathons, and technical assessments"
+    ],
     "participants": null,
     "winners": [],
     "image": "/event_images/codehathon_3.0.webp",
@@ -464,14 +376,24 @@ export const eventsData = [
     "academicYear": "2025-26",
     "type": "Event",
     "status": "Completed",
-    "shortDescription": "A large-scale event organized in association with TCS, featuring significant participation from students and faculty.",
-    "description": "Innovgenius was a large-scale event organized in association with TCS. It featured significant participation from both students and faculty members, serving as a prominent platform for technical engagement and academic collaboration in the auditorium.",
+    "shortDescription": "A large-scale technical event organized in association with TCS, bringing together students and faculty for innovation and academic-industry collaboration.",
+    "description": "Innovgenius was a large-scale offline event organized in association with Tata Consultancy Services (TCS) in the auditorium. The event brought together significant participation from both students and faculty members, serving as a prominent platform for technical engagement, innovation, and academic-industry collaboration.\n\nThrough stage sessions and interactive engagements, participants gained exposure to industry perspectives, collaborative problem-solving, and the broader culture of technological innovation championed by ACM SIGAI TCET.",
     "venue": "Stage / Auditorium",
     "mode": "Offline",
     "speakers": [],
-    "organizers": [],
+    "organizers": [
+      {
+        "name": "ACM SIGAI TCET Core Committee",
+        "role": "Event Organization & Management"
+      }
+    ],
     "collaborators": [],
-    "highlights": [],
+    "highlights": [
+      "Large-scale auditorium event organized in association with TCS",
+      "Active participation from both students and faculty members",
+      "Platform for technical engagement and academic-industry collaboration",
+      "Encouragement of innovative thinking and real-world problem-solving"
+    ],
     "participants": null,
     "winners": [],
     "image": "/event_images/Innovgenius.webp",
@@ -490,16 +412,26 @@ export const eventsData = [
     "academicYear": "2025-26",
     "type": "Event",
     "status": "Completed",
-    "shortDescription": "A social outreach initiative focusing on community education, where student volunteers conducted interactive teaching sessions.",
-    "description": "This social outreach initiative focused on community education and engagement. Student volunteers dedicated their time to conduct interactive and engaging teaching sessions for school children, aiming to inspire young minds and give back to the community.",
+    "shortDescription": "A community education outreach initiative where student volunteers conducted interactive classroom teaching sessions for school children.",
+    "description": "This offline social outreach initiative focused on community education and youth engagement in a school classroom setting. Student volunteers from ACM SIGAI TCET dedicated their time to conducting interactive, age-appropriate teaching sessions for school children.\n\nBy sparking curiosity and making learning approachable, the initiative aimed to inspire young minds while reinforcing the chapter's commitment to community service and educational outreach beyond the college campus.",
     "venue": "School Classroom",
     "mode": "Offline",
     "speakers": [
       "Student volunteers"
     ],
-    "organizers": [],
+    "organizers": [
+      {
+        "name": "ACM SIGAI TCET Core Committee",
+        "role": "Event Organization & Management"
+      }
+    ],
     "collaborators": [],
-    "highlights": [],
+    "highlights": [
+      "Interactive classroom teaching sessions led by student volunteers",
+      "Community education initiative engaging young school students",
+      "Focus on inspiring curiosity and foundational learning",
+      "Strengthening ACM SIGAI TCET's commitment to social responsibility"
+    ],
     "participants": null,
     "winners": [],
     "image": "/event_images/Outreach.webp",
@@ -1122,44 +1054,6 @@ export const eventsData = [
     "featured": false
   },
   {
-    "id": 13,
-    "slug": "ai-awareness-session",
-    "title": "AI Awareness Session",
-    "date": "26th July 2024",
-    "academicYear": "2024-25",
-    "type": "Seminar",
-    "status": "Completed",
-    "shortDescription": "Educational outreach session introducing Grade 7 and 8 school students to fundamentals of AI.",
-    "description": "Thakur College of Engineering & Technology's AI&ML Department in collaboration with ACM SIGAI hosted an AI Awareness Session at Thakur Public School. Engaging 7th and 8th graders, the event introduced young minds to AI concepts, neural networks, and computer vision through interactive demos, sparking curiosity and passion for technology.",
-    "venue": "Thakur Public School, Kandivali East",
-    "mode": "Offline",
-    "speakers": [
-      "Dr. Shiwani Gupta",
-      "ACM SIGAI Student Core Team"
-    ],
-    "organizers": [
-      {
-        "name": "ACM SIGAI TCET",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [
-      "Thakur Public School"
-    ],
-    "highlights": [
-      "Demonstration of basic computer vision and machine learning models",
-      "Interactive Q&A on future technological trends and coding",
-      "Introduction to responsible AI usage for middle school students"
-    ],
-    "participants": "110",
-    "winners": [],
-    "image": "https://res.cloudinary.com/ds8oawwu2/image/upload/v1726990712/AI_S_f1jf7d.jpg",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2024-25",
-    "featured": false
-  },
-  {
     "id": 14,
     "slug": "mastering-personal-finance",
     "title": "Maximizing Your Money: Power of Personal Finance to Achieve Your Goals on Time",
@@ -1237,43 +1131,6 @@ export const eventsData = [
     "participants": "40",
     "winners": [],
     "image": "https://res.cloudinary.com/ds8oawwu2/image/upload/v1726992352/IV_S_goe3tt.jpg",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2024-25",
-    "featured": false
-  },
-  {
-    "id": 16,
-    "slug": "exploring-the-future-with-llms",
-    "title": "Exploring the Future with LLMs",
-    "date": "31st August 2024",
-    "academicYear": "2024-25",
-    "type": "Seminar",
-    "status": "Completed",
-    "shortDescription": "Expert seminar on Large Language Models transforming enterprise analytics and software workflows.",
-    "description": "TCET ACM-SIGAI hosted an insightful seminar titled 'How the World is Changing Because of LLMs?' featuring Mr. Sumit Gupta, Sr. Business Intelligence Engineer at Notion and TCET alumnus. The session explored how Large Language Models are disrupting developer productivity, data analytics, and enterprise knowledge search through live demonstrations and architectural case studies.",
-    "venue": "Seminar Hall 1, TCET",
-    "mode": "Offline",
-    "speakers": [
-      "Mr. Sumit Gupta (Sr. Business Intelligence Engineer, Notion)"
-    ],
-    "organizers": [
-      {
-        "name": "ACM SIGAI TCET",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [
-      "Notion"
-    ],
-    "highlights": [
-      "Live demonstration of LLM application development and API integration",
-      "Disruption analysis across business intelligence, search, and coding",
-      "Guidance on building specialized AI portfolios and career paths"
-    ],
-    "participants": "88",
-    "winners": [],
-    "image": "https://res.cloudinary.com/ds8oawwu2/image/upload/v1726990712/LLM_S_gesl94.jpg",
     "gallery": [],
     "registrationLink": "",
     "source": "Report 2024-25",
@@ -1669,7 +1526,8 @@ export const eventsData = [
     ],
     "collaborators": [
       "IIC",
-      "Super-AI Club"
+      "Super-AI Club",
+      "Thakur Public School"
     ],
     "highlights": [
       "Topics Covered: Artificial Intelligence, Machine Learning, AI subdomains, coding, and programming",
@@ -1680,7 +1538,7 @@ export const eventsData = [
     ],
     "participants": "455 Students (Grade 7 & 8)",
     "winners": [],
-    "image": null,
+    "image": "https://res.cloudinary.com/ds8oawwu2/image/upload/v1726990712/AI_S_f1jf7d.jpg",
     "gallery": [],
     "registrationLink": "",
     "source": "Report 2024-25",
@@ -1715,7 +1573,9 @@ export const eventsData = [
         "role": "ACM-SIGAI (11 Members)"
       }
     ],
-    "collaborators": [],
+    "collaborators": [
+      "Notion"
+    ],
     "highlights": [
       "Practical applications of LLMs in job searching, data analytics and software engineering",
       "Jobscan for resume building and job-search optimization",
@@ -1726,7 +1586,7 @@ export const eventsData = [
     ],
     "participants": "96 Students (TCET and others)",
     "winners": [],
-    "image": null,
+    "image": "https://res.cloudinary.com/ds8oawwu2/image/upload/v1726990712/LLM_S_gesl94.jpg",
     "gallery": [],
     "registrationLink": "",
     "source": "Report 2024-25",
