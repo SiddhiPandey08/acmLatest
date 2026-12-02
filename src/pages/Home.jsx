@@ -14,6 +14,7 @@ import { CreativeNavSection } from "../components/home/CreativeNavSection";
 import { useBoundaryScrollNav } from "../hooks/useBoundaryScrollNav";
 import { BoundaryPullIndicators } from "../components/ui/BoundaryPullIndicators";
 import sigaiLogo from "../assets/sigai-logo.webp";
+import tcetLogo from "../assets/tcetLogo.png"
 
 const Footer = lazy(() => import("../components/layouts/Footer"));
 
@@ -129,7 +130,7 @@ export default function Home() {
 
             <div className="flex items-center gap-2.5 border border-white/25 bg-white/5 px-3.5 py-1.5 rounded-xl">
               <img
-                src="/acm-Photoroom.webp"
+                src={tcetLogo}
                 alt="TCET Emblem"
                 width={32}
                 height={32}
