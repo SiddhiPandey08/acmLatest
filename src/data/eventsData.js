@@ -252,8 +252,10 @@ export const eventsData = [
     ],
     "participants": "175",
     "winners": [],
-    "image": null,
-    "gallery": [],
+    "image": "/assests/new_highlights/Recommendation Engines/recommendation_engines_1.webp",
+    "gallery": [
+      "/assests/new_highlights/Recommendation Engines/recommendation_engines_1.webp"
+    ],
     "registrationLink": null,
     "source": "Report 2025-26",
     "featured": false
@@ -294,8 +296,11 @@ export const eventsData = [
     ],
     "participants": "191",
     "winners": [],
-    "image": null,
-    "gallery": [],
+    "image": "/assests/new_highlights/National Seminar/Screenshot_18.webp",
+    "gallery": [
+      "/assests/new_highlights/National Seminar/Screenshot_18.webp",
+      "/assests/new_highlights/National Seminar/Screenshot_19.webp"
+    ],
     "registrationLink": null,
     "source": "Report 2025-26",
     "featured": false
@@ -328,7 +333,10 @@ export const eventsData = [
     "participants": null,
     "winners": [],
     "image": "/event_images/tcs_ai_series_chapter_1.webp",
-    "gallery": [],
+    "gallery": [
+      "/assests/new_highlights/TCS AI Series/tcs_ai_series_1.webp",
+      "/assests/new_highlights/TCS AI Series/tcs_ai_series_2.webp"
+    ],
     "registrationLink": null,
     "source": "Report 2025-26",
     "featured": false
@@ -362,7 +370,11 @@ export const eventsData = [
     "participants": null,
     "winners": [],
     "image": "/event_images/codehathon_3.0.webp",
-    "gallery": [],
+    "gallery": [
+      "/assests/new_highlights/CodeHathon 3.0/codehathon_3_1.webp",
+      "/assests/new_highlights/CodeHathon 3.0/codehathon_3_2.webp",
+      "/assests/new_highlights/CodeHathon 3.0/codehathon_3_3.webp"
+    ],
     "registrationLink": null,
     "source": "Report 2025-26",
     "featured": false
@@ -435,7 +447,10 @@ export const eventsData = [
     "participants": null,
     "winners": [],
     "image": "/event_images/Outreach.webp",
-    "gallery": [],
+    "gallery": [
+      "/assests/new_highlights/Social Outreach/IMG_2203.webp",
+      "/assests/new_highlights/Social Outreach/IMG_2211.webp"
+    ],
     "registrationLink": null,
     "source": "Report 2025-26",
     "featured": false
@@ -474,8 +489,13 @@ export const eventsData = [
     ],
     "participants": "50 Students",
     "winners": [],
-    "image": null,
-    "gallery": [],
+    "image": "/assests/new_highlights/Technologia II/technologia_ii_1.webp",
+    "gallery": [
+      "/assests/new_highlights/Technologia II/technologia_ii_1.webp",
+      "/assests/new_highlights/Technologia II/technologia_ii_2.webp",
+      "/assests/new_highlights/Technologia II/technologia_ii_3.webp",
+      "/assests/new_highlights/Technologia II/technologia_ii_4.webp"
+    ],
     "registrationLink": null,
     "source": "Report 2025-26",
     "featured": false
@@ -517,8 +537,10 @@ export const eventsData = [
     ],
     "participants": "10 Shortlisted Students",
     "winners": [],
-    "image": null,
-    "gallery": [],
+    "image": "/assests/new_highlights/Technologia III/technologia_iii_1.webp",
+    "gallery": [
+      "/assests/new_highlights/Technologia III/technologia_iii_1.webp"
+    ],
     "registrationLink": null,
     "source": "Report 2025-26",
     "featured": false
@@ -1135,514 +1157,4 @@ export const eventsData = [
     "registrationLink": "",
     "source": "Report 2024-25",
     "featured": false
-  },
-  {
-    "id": 201,
-    "slug": "workshop-r-programming-genai-2024",
-    "title": "Foundations of R Programming for Data Analysis and GenAI",
-    "date": "29th-30th March 2024",
-    "academicYear": "2023-24",
-    "type": "Workshop",
-    "status": "Completed",
-    "shortDescription": "Two-day hands-on workshop covering statistical computing, exploratory data analysis, and generative AI using R.",
-    "description": "An expert hands-on workshop titled 'Foundations of R Programming for Data Analysis and GenAI' was conducted by SuperAI Community Stakeholder in collaboration with TCET ACM-SIGAI. Resource person Mr. Prathamesh Patil guided second- and third-year students through data manipulation with dplyr, statistical visualization with ggplot2, and integrating generative models with R workflows over two comprehensive days.",
-    "venue": "Lab 307 & Lab 308, TCET",
-    "mode": "Offline",
-    "speakers": [
-      "Mr. Prathamesh Patil (Data Scientist & R Practitioner)"
-    ],
-    "organizers": [
-      {
-        "name": "Dr. Shiwani Gupta",
-        "role": "Faculty Sponsor"
-      },
-      {
-        "name": "TCET ACM SIGAI",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [
-      "SuperAI Community"
-    ],
-    "highlights": [
-      "Data frame wrangling and cleansing using tidyverse and dplyr",
-      "Statistical graphics and publication-ready plots with ggplot2",
-      "Connecting R programming scripts with GenAI API pipelines"
-    ],
-    "participants": "65",
-    "winners": [],
-    "image": "/event_images/29thMarch_workshop_report_image2.webp",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2023-24",
-    "featured": false
-  },
-  {
-    "id": 202,
-    "slug": "industrial-visit-tcs-yantra-park-2024",
-    "title": "Industrial Visit to Tata Consultancy Services (TCS) Yantra Park",
-    "date": "22nd March 2024",
-    "academicYear": "2023-24",
-    "type": "Industrial Visit",
-    "status": "Completed",
-    "shortDescription": "Industrial visit to TCS Yantra Park Thane exploring modern enterprise AI systems and IT infrastructure.",
-    "description": "The AI&ML Department and TCET ACM-SIGAI organized an industrial visit to Tata Consultancy Services Yantra Park at Thane. Students toured the enterprise facilities and attended interactive presentations on modern IT operations, cloud architectures, and machine learning solutions deployed across international clients. The visit bridged the gap between academic curriculum and corporate expectations.",
-    "venue": "TCS Yantra Park, Thane West",
-    "mode": "Offline",
-    "speakers": [
-      "TCS Yantra Park Technical Delivery Team"
-    ],
-    "organizers": [
-      {
-        "name": "Mrs. Pranjali Sankhe",
-        "role": "Faculty Coordinator"
-      },
-      {
-        "name": "TCET ACM SIGAI",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [
-      "Tata Consultancy Services (TCS)"
-    ],
-    "highlights": [
-      "Exploration of enterprise client project lifecycles and infrastructure",
-      "Interactive briefing on emerging roles in AI engineering and DevOps",
-      "Direct interaction with senior project leads and industry mentors"
-    ],
-    "participants": "48",
-    "winners": [],
-    "image": "/event_images/22ndMarch2024_IVReport_image2.webp",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2023-24",
-    "featured": false
-  },
-  {
-    "id": 203,
-    "slug": "codathon-coding-competition-2024",
-    "title": "Codathon - Coding Competition",
-    "date": "15th March 2024",
-    "academicYear": "2023-24",
-    "type": "Competition",
-    "status": "Completed",
-    "shortDescription": "Competitive programming competition on HackerRank assessing algorithmic efficiency and problem-solving speed.",
-    "description": "TCET ACM-SIGAI in collaboration with the SuperAI Community hosted Codathon, an online competitive coding competition on HackerRank. Over 85 undergraduate students solved complex algorithmic challenges testing strings, arrays, sorting, dynamic programming, and edge-case optimization under timed constraints.",
-    "venue": "HackerRank Platform (Online)",
-    "mode": "Online",
-    "speakers": [],
-    "organizers": [
-      {
-        "name": "ACM SIGAI TCET",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [
-      "SuperAI Community",
-      "HackerRank"
-    ],
-    "highlights": [
-      "Real-time dynamic leaderboard and test suite scoring",
-      "Algorithmic challenges designed for data structures proficiency",
-      "Cash prizes and certificates awarded to top performers"
-    ],
-    "participants": "85",
-    "winners": [],
-    "image": "/event_images/codathon_sigaiai_report_image2.webp",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2023-24",
-    "featured": false
-  },
-  {
-    "id": 204,
-    "slug": "multicon-pre-conference-ml-roadmap-2024",
-    "title": "Multicon Pre-Conference Workshop: Machine Learning Engineering Roadmap",
-    "date": "20th-24th February 2024",
-    "academicYear": "2023-24",
-    "type": "Workshop",
-    "status": "Completed",
-    "shortDescription": "5-day intensive virtual workshop providing a comprehensive roadmap to proficiency in machine learning engineering.",
-    "description": "The AI&ML Department and TCET ACM-SIGAI organized a 5-day virtual pre-conference workshop titled 'A Strategic Roadmap to Proficiency in Machine Learning Engineering' under MULTICON-W 2024. Spanning 30 hours of instruction, the workshop covered mathematics for ML, model training with Scikit-learn, deep learning with PyTorch, model deployment, and MLOps principles with industry case studies.",
-    "venue": "Zoom Platform (Online)",
-    "mode": "Online",
-    "speakers": [
-      "Industry ML Engineers & Academic Specialists"
-    ],
-    "organizers": [
-      {
-        "name": "Dr. Shiwani Gupta",
-        "role": "Convenor"
-      },
-      {
-        "name": "TCET ACM SIGAI",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [
-      "MULTICON-W 2024"
-    ],
-    "highlights": [
-      "5 days of comprehensive machine learning theory and lab exercises",
-      "End-to-end ML pipeline creation from data ingestion to model serving",
-      "Certificate of completion endorsed by TCET and MULTICON-W"
-    ],
-    "participants": "130+",
-    "winners": [],
-    "image": "/event_images/Multicon_Final_Report_(1)_image1.webp",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2023-24",
-    "featured": true
-  },
-  {
-    "id": 205,
-    "slug": "higher-studies-seminar-2023",
-    "title": "Seminar on Higher Studies",
-    "date": "1st November 2023",
-    "academicYear": "2023-24",
-    "type": "Seminar",
-    "status": "Completed",
-    "shortDescription": "Informational session on MS/MBA admissions abroad, GRE/TOEFL preparation, and profile building.",
-    "description": "TCET ACM-SIGAI in collaboration with CareerLabs Technologies Pvt. Ltd. conducted an impactful seminar on Higher Studies opportunities. Speaker Mr. Jigar Raval outlined global university application timelines, standardized examination strategies (GRE, GMAT, TOEFL, IELTS), scholarship procurement, and research profile building for engineering undergraduates.",
-    "venue": "Seminar Hall 1, TCET",
-    "mode": "Offline",
-    "speakers": [
-      "Mr. Jigar Raval (Senior Consultant, CareerLabs Technologies)"
-    ],
-    "organizers": [
-      {
-        "name": "ACM SIGAI TCET",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [
-      "CareerLabs Technologies Pvt Ltd"
-    ],
-    "highlights": [
-      "Comprehensive breakdown of international master's application timelines",
-      "Profile building strategies, research publication impact, and SOP drafting",
-      "Comparative analysis of global technical master's and MBA programs"
-    ],
-    "participants": "95",
-    "winners": [],
-    "image": "/event_images/higher_studies_seminar_report_image5.webp",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2023-24",
-    "featured": false
-  },
-  {
-    "id": 206,
-    "slug": "codehathon-1-0-2023",
-    "title": "CodeHathon 1.0 - Coding Competition",
-    "date": "13th October 2023",
-    "academicYear": "2023-24",
-    "type": "Competition",
-    "status": "Completed",
-    "shortDescription": "In-person coding showdown on HackerRank evaluating problem solving, syntax fluency, and logic.",
-    "description": "TCET ACM-SIGAI organized CodeHathon 1.0 in Lab 307 as a live, in-person coding challenge on the HackerRank platform. Students competed in solving multiple algorithmic problems under strict time constraints, demonstrating logic formulation and efficient syntax implementation across C++, Java, and Python.",
-    "venue": "Lab 307 (Offline), TCET",
-    "mode": "Offline",
-    "speakers": [],
-    "organizers": [
-      {
-        "name": "ACM SIGAI TCET",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [
-      "SuperAI Community",
-      "HackerRank"
-    ],
-    "highlights": [
-      "Proctored in-lab competitive programming environment",
-      "Algorithms focusing on basic data structures, search, and recursion",
-      "Certificates of merit awarded to top rankers"
-    ],
-    "participants": "70",
-    "winners": [],
-    "image": "/event_images/coding_superai_report_image2.webp",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2023-24",
-    "featured": false
-  },
-  {
-    "id": 207,
-    "slug": "zephyr-2023",
-    "title": "Zephyr 2023",
-    "date": "3rd-5th October 2023",
-    "academicYear": "2023-24",
-    "type": "Event",
-    "status": "Completed",
-    "shortDescription": "Three-day flagship fest uniting engineering students in technical games, coding quests, and puzzle arenas.",
-    "description": "Zephyr 2023 was organized by TCET ACM-SIGAI as a 3-day technical and cultural extravaganza. Featuring a broad spectrum of challenges including code mystery rooms, blind coding, debugging relays, and logic puzzles, the event engaged hundreds of enthusiastic students across departments.",
-    "venue": "TCET Campus, Kandivali East",
-    "mode": "Offline",
-    "speakers": [],
-    "organizers": [
-      {
-        "name": "ACM SIGAI TCET",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [],
-    "highlights": [
-      "Interactive technical games, blind coding, and problem-solving relays",
-      "Cross-departmental participation with high student enthusiasm",
-      "Celebration of technology, teamwork, and student creativity"
-    ],
-    "participants": "450+",
-    "winners": [],
-    "image": "/event_images/zephyr_2023.webp",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2023-24",
-    "featured": true
-  },
-  {
-    "id": 208,
-    "slug": "industrial-visit-tcs-olympus-2023",
-    "title": "Local Industrial Visit to Tata Consultancy Services (TCS Olympus)",
-    "date": "25th August 2023",
-    "academicYear": "2023-24",
-    "type": "Industrial Visit",
-    "status": "Completed",
-    "shortDescription": "Industry exploration at TCS Olympus Thane for AI&ML undergraduates.",
-    "description": "On 25th August 2023, the Artificial Intelligence & Machine Learning Department and TCET ACM-SIGAI conducted a local industrial visit to Tata Consultancy Services Olympus, Thane. Students were introduced to corporate software architecture, enterprise AI research projects, and agile delivery practices by TCS industry engineers.",
-    "venue": "TCS Olympus, Hiranandani Estate, Thane West",
-    "mode": "Offline",
-    "speakers": [
-      "TCS Technical Leads"
-    ],
-    "organizers": [
-      {
-        "name": "AI&ML Department",
-        "role": "Host"
-      },
-      {
-        "name": "ACM SIGAI TCET",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [
-      "Tata Consultancy Services (TCS)"
-    ],
-    "highlights": [
-      "Guided walk-through of enterprise workspace and tech facilities",
-      "Overview of cloud and AI initiatives within TCS global delivery units",
-      "Q&A session on student skill prerequisites and industry internship roles"
-    ],
-    "participants": "42",
-    "winners": [],
-    "image": "/event_images/25thaug_IVREPORT_FINAL_2[1]_image1.webp",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2023-24",
-    "featured": false
-  },
-  {
-    "id": 209,
-    "slug": "workshop-ipr-startups-2023",
-    "title": "National Level Workshop on Intellectual Property Rights (IPR) and IP Management for Startups",
-    "date": "4th August 2023",
-    "academicYear": "2023-24",
-    "type": "Workshop",
-    "status": "Completed",
-    "shortDescription": "National-level workshop on patents, copyright laws, trademark protection, and IP monetization for startups.",
-    "description": "TCET ACM-SIGAI hosted a National Level Workshop on 'Intellectual Property Rights and IP Management for Startups' featuring keynote expert Dr. Parikshit Mahalle. The session educated students and faculty on patent drafting, filing procedures, trademark protections, and managing intellectual property portfolios for technology startups and academic innovations.",
-    "venue": "Zoom Platform (Online)",
-    "mode": "Online",
-    "speakers": [
-      "Dr. Parikshit Mahalle (Senior Academician & IPR Expert)"
-    ],
-    "organizers": [
-      {
-        "name": "Dr. Shiwani Gupta",
-        "role": "Faculty Sponsor"
-      },
-      {
-        "name": "TCET ACM SIGAI",
-        "role": "Organizer"
-      }
-    ],
-    "collaborators": [],
-    "highlights": [
-      "Patent drafting guidelines, prior art search, and filing timelines",
-      "Commercialization and licensing strategies for tech startup innovations",
-      "Overview of copyright and software intellectual property laws"
-    ],
-    "participants": "115",
-    "winners": [],
-    "image": "/event_images/SIGAI_4THAUG[1]_image1.webp",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2023-24",
-    "featured": false
-  },
-  {
-    "id": 113,
-    "slug": "ai-awareness-grade7-8-thakur-public",
-    "title": "AI Awareness Session for Grade 7 and Grade 8 Students of Thakur Public School",
-    "date": "26th June 2024",
-    "academicYear": "2024-25",
-    "type": "Outreach Activity",
-    "status": "Completed",
-    "shortDescription": "An AI awareness session conducted for Grade 7 and Grade 8 students, introducing them to Artificial Intelligence, Machine Learning, and programming.",
-    "description": "An AI awareness session conducted for Grade 7 and Grade 8 students, introducing them to Artificial Intelligence, Machine Learning, programming and the growing applications of AI across different fields. The session also provided students with an overview of career opportunities, higher studies and job prospects in AI. OBJECTIVES: Introduction to AI and its wide range of applications; highlight the rapid growth of AI over the past few decades; provide an overview of the global AI landscape; introduce career prospects, higher studies and job opportunities in AI; conduct an interactive session with feedback, Q&A and concept quizzes. Time: 1:30 PM – 2:30 PM. OUTCOMES: Students gained practical knowledge about AI and its applications; exposure to emerging AI technologies and trends; deeper understanding of AI's role across industries; awareness of AI's potential impact on their future careers.",
-    "venue": "Thakur Public School, Kandivali East",
-    "mode": "Offline",
-    "speakers": [
-      "Dr. Shiwani Gupta – Head of Department, AI&ML",
-      "Ms. Pranjali Sankhe – Faculty Incharge, ACM SIGAI",
-      "Mrs. Shilpa Mathur – SuperAI Club Faculty Incharge"
-    ],
-    "organizers": [
-      {
-        "name": "Dr. Shiwani Gupta",
-        "role": "HOD"
-      },
-      {
-        "name": "Ms. Jagruti Jadhav",
-        "role": "Deputy HOD"
-      },
-      {
-        "name": "Ms. Pranjali Sankhe",
-        "role": "ACM SIGAI Faculty Incharge"
-      },
-      {
-        "name": "Ms. Shilpa Mathur",
-        "role": "Super AI Club Faculty Incharge"
-      },
-      {
-        "name": "Mr. Abhijeet Jadhav",
-        "role": "Assistant Professor"
-      },
-      {
-        "name": "Student Team",
-        "role": "Third-year AI&ML Students (26 members)"
-      }
-    ],
-    "collaborators": [
-      "IIC",
-      "Super-AI Club",
-      "Thakur Public School"
-    ],
-    "highlights": [
-      "Topics Covered: Artificial Intelligence, Machine Learning, AI subdomains, coding, and programming",
-      "Discussion of AI job opportunities, higher studies, and career prospects",
-      "Real-life examples from alumni and interactive Q&A sessions",
-      "Concept quizzes, feedback discussions, and enthusiastic student participation",
-      "Students expressed strong interest in pursuing careers in AI"
-    ],
-    "participants": "455 Students (Grade 7 & 8)",
-    "winners": [],
-    "image": "https://res.cloudinary.com/ds8oawwu2/image/upload/v1726990712/AI_S_f1jf7d.jpg",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2024-25",
-    "featured": false
-  },
-  {
-    "id": 114,
-    "slug": "how-world-is-changing-llms",
-    "title": "How World is Changing Because of LLMs?",
-    "date": "31st August 2024",
-    "academicYear": "2024-25",
-    "type": "Seminar",
-    "status": "Completed",
-    "shortDescription": "A national-level seminar exploring the practical applications and transformative impact of Large Language Models across various fields.",
-    "description": "A national-level seminar focused on the practical applications and transformative impact of Large Language Models. The session explored how LLMs can be applied to job searching, software engineering, data analytics, content creation and everyday tasks. OBJECTIVES: Familiarize participants with practical applications of LLMs in everyday tasks; showcase how LLMs can transform job searching, software engineering and data analytics; encourage interaction and engagement through live demonstrations of LLM capabilities. Time: 8:30 PM – 10:00 PM. OUTCOMES: Participants gained practical knowledge of LLM applications in job searching, software engineering and data analytics; learned how Jobscan and Resume Master can improve job searches and resumes; understood how LLMs can simplify data cleaning, insight generation and code refactoring; learned about AI-assisted data management using SQL and Tableau; explored InterviewsbyAI for interview preparation; understood everyday LLM applications including content creation, audio/video summarization and email drafting; developed greater interest in AI technologies and their integration into academic and professional work.",
-    "venue": "Zoom Workplace",
-    "mode": "Online",
-    "speakers": [
-      "Mr. Sumit Gupta – Senior Business Intelligence Engineer, Notion & TCET Alumnus"
-    ],
-    "organizers": [
-      {
-        "name": "Dr. Shiwani Gupta",
-        "role": "HOD AI&ML and Faculty Sponsor"
-      },
-      {
-        "name": "Mrs. Pranjali Sankhe",
-        "role": "Faculty In-Charge"
-      },
-      {
-        "name": "Student Core Committee",
-        "role": "ACM-SIGAI (11 Members)"
-      }
-    ],
-    "collaborators": [
-      "Notion"
-    ],
-    "highlights": [
-      "Practical applications of LLMs in job searching, data analytics and software engineering",
-      "Jobscan for resume building and job-search optimization",
-      "LLM applications for code refactoring and AI-generated insights in data analytics",
-      "Interactive song-identification activity and real-world examples from data analytics",
-      "Data cleaning and insight generation using Perplexity AI, plus active Q&A",
-      "Tools covered: Jobscan, Resume Master, Perplexity AI, InterviewsbyAI, SQL, Tableau"
-    ],
-    "participants": "96 Students (TCET and others)",
-    "winners": [],
-    "image": "https://res.cloudinary.com/ds8oawwu2/image/upload/v1726990712/LLM_S_gesl94.jpg",
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2024-25",
-    "featured": true
-  },
-  {
-    "id": 115,
-    "slug": "industrial-visit-tcs-yantra-park-sept-2024",
-    "title": "Industrial Visit at TCS",
-    "date": "27th September 2024",
-    "academicYear": "2024-25",
-    "type": "Industrial Visit",
-    "status": "Completed",
-    "shortDescription": "An industrial visit providing students with exposure to Tata Values, TCS technological capabilities, AI and Machine Learning work, and career opportunities.",
-    "description": "An industrial visit providing students with exposure to Tata Values, TCS technological capabilities across different technologies and domains, AI and Machine Learning work at TCS, career opportunities, internships and corporate social responsibility. OBJECTIVES: Gain insight into Tata Values; understand TCS capabilities across technologies and domains; learn about ongoing AI and Machine Learning work at TCS; understand career and internship opportunities; gain insight into creative, recreational and social activities undertaken by TCS associates in alignment with Tata Values and the culture of giving back to society. Time: 11:00 AM – 1:00 PM. OUTCOMES: Increased knowledge and awareness by connecting learning with real-world issues, trends and opportunities; networking and collaboration with industry professionals; opportunities for mentorship related to projects and research.",
-    "venue": "TCS Yantra Park, Yantra Park Campus",
-    "mode": "Offline",
-    "speakers": [
-      "Namrata, Neeta Khare, Maitree and the HOPE Team – Working Professionals at TCS"
-    ],
-    "organizers": [
-      {
-        "name": "Dr. Vivek Bharatiya",
-        "role": "Professor, AI&ML"
-      },
-      {
-        "name": "Dr. Shiwani Gupta",
-        "role": "HOD, AI&ML"
-      },
-      {
-        "name": "Mr. Kunal Pandey",
-        "role": "Assistant Professor, AI&ML"
-      },
-      {
-        "name": "Mr. Jignesh Patel",
-        "role": "Assistant Professor, AI&DS"
-      }
-    ],
-    "collaborators": [
-      "Tata Consultancy Services"
-    ],
-    "highlights": [
-      "Interactive session on Tata Values and corporate citizenship",
-      "TCS technological capabilities with a focus on AI and Machine Learning",
-      "Presentations covering different domains and real-world problem-solving using AI/ML",
-      "Career pathways and internship opportunities at TCS",
-      "Insights into creative, recreational and social activities",
-      "Team approach and leadership development",
-      "Active Q&A participation and professional networking"
-    ],
-    "participants": "30 Students (TT from AI&DS)",
-    "winners": [],
-    "image": null,
-    "gallery": [],
-    "registrationLink": "",
-    "source": "Report 2024-25",
-    "featured": false
-  }
-];
+  }]

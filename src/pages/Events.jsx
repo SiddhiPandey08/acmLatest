@@ -7,7 +7,7 @@ import { EventFileModal } from "../components/events/EventFileModal";
 import { useBoundaryScrollNav } from "../hooks/useBoundaryScrollNav";
 import { BoundaryPullIndicators } from "../components/ui/BoundaryPullIndicators";
 
-const ACADEMIC_YEARS = ["2026-27", "2025-26", "2024-25", "2023-24"];
+const ACADEMIC_YEARS = ["2026-27", "2025-26", "2024-25"];
 
 /* ──────────────────────────────────────────────
    Solid Archival File Colors (Inspired by Reference)
@@ -44,8 +44,8 @@ function ArchivalFileRow({
     lane === "left"
       ? "justify-start pl-3 sm:pl-6"
       : lane === "center"
-      ? "justify-center"
-      : "justify-end pr-3 sm:pr-6";
+        ? "justify-center"
+        : "justify-end pr-3 sm:pr-6";
 
   const fileCode = `${String(index + 1).padStart(2, "0")}${String.fromCharCode(
     65 + (index % 26)
@@ -206,13 +206,12 @@ export default function Events() {
                 key={yr}
                 type="button"
                 onClick={() => handleYearClick(yr)}
-                className={`relative px-5 sm:px-7 py-2.5 rounded-t-2xl font-mono text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-all flex items-center gap-2 cursor-pointer border border-b-0 ${
-                  isActive
+                className={`relative px-5 sm:px-7 py-2.5 rounded-t-2xl font-mono text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-all flex items-center gap-2 cursor-pointer border border-b-0 ${isActive
                     ? "bg-[#18181b] text-white border-white/25 translate-y-[1px] z-20"
                     : isUnlocked
-                    ? "bg-[#0d0d10] text-white/65 border-white/10 hover:text-white hover:bg-[#141418]"
-                    : "bg-[#070709] text-white/35 border-white/10 hover:text-white/75 hover:border-white/25"
-                }`}
+                      ? "bg-[#0d0d10] text-white/65 border-white/10 hover:text-white hover:bg-[#141418]"
+                      : "bg-[#070709] text-white/35 border-white/10 hover:text-white/75 hover:border-white/25"
+                  }`}
               >
                 {!isUnlocked && <Lock className="w-3 h-3 opacity-70" />}
                 <span>{yr}</span>
