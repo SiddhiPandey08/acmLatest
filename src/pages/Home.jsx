@@ -136,7 +136,7 @@ export default function Home() {
                 height={32}
                 decoding="async"
                 fetchPriority="high"
-                className="h-7 sm:h-8 w-auto object-contain brightness-0 invert"
+                className="h-7 sm:h-8 w-auto object-contain rounded-md bg-white p-0.5"
               />
               <div className="text-left leading-tight">
                 <span className="block font-sans font-extrabold text-xs sm:text-sm tracking-tight text-white">
