@@ -1,14 +1,14 @@
-import { lazy, Suspense, useRef, useState, useEffect } from "react";
+import { lazy, Suspense, useRef } from "react";
 import {
   motion,
   useScroll,
   useTransform,
-  useReducedMotion,
 } from "framer-motion";
-import { ArrowDownRight, RotateCcw } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { acmBytesData, CATEGORY_COLORS } from "../data/acmBytesData";
 import { useBoundaryScrollNav } from "../hooks/useBoundaryScrollNav";
 import { BoundaryPullIndicators } from "../components/ui/BoundaryPullIndicators";
+import { TopBarLogos } from "../components/layouts/TopBarLogos";
 
 const Footer = lazy(() => import("../components/layouts/Footer"));
 
@@ -53,84 +53,13 @@ const CATEGORY_ROWS = [
 ];
 
 const HERO_EASE = [0.22, 1, 0.36, 1];
-const CURTAIN_EASE = [0.65, 0, 0.35, 1];
 
 /* ──────────────────────────────────────────────
    Hero pieces
    ────────────────────────────────────────────── */
 
-/** Velvet curtain panel. Starts closed (covers half the stage), then
- *  draws back to a gathered bundle at the outer edge. */
-function Curtain({ side, open, reduced }) {
-  const left = side === "left";
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="absolute top-0 bottom-0 w-1/2 z-30 pointer-events-none"
-      style={{
-        [left ? "left" : "right"]: 0,
-        transformOrigin: left ? "left center" : "right center",
-        backgroundImage: `
-          repeating-linear-gradient(90deg,
-            rgba(0,0,0,0.55) 0px,
-            rgba(255,255,255,0.08) 14px,
-            rgba(0,0,0,0.4) 28px,
-            rgba(0,0,0,0.6) 38px),
-          linear-gradient(180deg, #5c0f14 0%, #3d0a0e 60%, #240508 100%)`,
-        [left ? "borderRight" : "borderLeft"]: "3px solid #facc15",
-        boxShadow: left
-          ? "8px 0 24px rgba(0,0,0,0.7)"
-          : "-8px 0 24px rgba(0,0,0,0.7)",
-      }}
-      initial={false}
-      animate={{
-        x: open ? (left ? "-22%" : "22%") : "0%",
-        scaleX: open ? 0.4 : 1,
-      }}
-      transition={
-        reduced
-          ? { duration: 0 }
-          : { duration: 2.2, ease: CURTAIN_EASE, delay: open ? 0.35 : 0 }
-      }
-    />
-  );
-}
-
-/** Fixed valance: scalloped swag with a row of marquee bulbs. */
-function Valance({ reduced }) {
-  return (
-    <div className="absolute top-0 inset-x-0 z-40 pointer-events-none" aria-hidden="true">
-      <div className="h-8 sm:h-10 bg-gradient-to-b from-[#6b1218] to-[#4a0c10] border-b-2 border-[#facc15]/80 flex items-center justify-between px-3 sm:px-5">
-        {Array.from({ length: 18 }).map((_, i) => (
-          <motion.span
-            key={i}
-            className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#facc15] shadow-[0_0_8px_#facc15]"
-            animate={reduced ? undefined : { opacity: [1, 0.25, 1] }}
-            transition={{
-              duration: 1.4,
-              repeat: Infinity,
-              delay: (i % 2) * 0.7,
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-      </div>
-      <div
-        className="h-4"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 18px 0, #4a0c10 17px, transparent 18px)",
-          backgroundSize: "36px 100%",
-          backgroundRepeat: "repeat-x",
-          filter: "drop-shadow(0 3px 2px rgba(0,0,0,0.6))",
-        }}
-      />
-    </div>
-  );
-}
-
-/** Clapperboard — the top stick snaps shut as the title lands */
-function Clapper({ open, delay = 1, reduced }) {
+/** Clapperboard icon */
+function Clapper() {
   return (
     <svg
       viewBox="0 0 116 86"
@@ -138,91 +67,19 @@ function Clapper({ open, delay = 1, reduced }) {
       fill="none"
       aria-hidden="true"
     >
-      <motion.g
-        style={{ transformOrigin: "14px 24px" }}
-        initial={false}
-        animate={{ rotate: open ? -1 : -30 }}
-        transition={
-          reduced
-            ? { duration: 0 }
-            : open
-              ? { type: "spring", stiffness: 420, damping: 14, delay }
-              : { duration: 0.3 }
-        }
-      >
+      <g style={{ transformOrigin: "14px 24px", transform: "rotate(-1deg)" }}>
         <rect x="12" y="10" width="90" height="14" rx="1.5" fill="#18181b" stroke="#f4f4f5" strokeWidth="2.6" />
         <line x1="27" y1="10" x2="35" y2="24" stroke="#ff6a00" strokeWidth="3.4" />
         <line x1="45" y1="10" x2="53" y2="24" stroke="#facc15" strokeWidth="3.4" />
         <line x1="63" y1="10" x2="71" y2="24" stroke="#ff70a6" strokeWidth="3.4" />
         <line x1="81" y1="10" x2="89" y2="24" stroke="#f4f4f5" strokeWidth="3.4" />
-      </motion.g>
+      </g>
       <rect x="14" y="27" width="90" height="46" rx="2.5" fill="#09090b" stroke="#a1a1aa" strokeWidth="2.6" />
       <line x1="24" y1="40" x2="68" y2="40" stroke="#71717a" strokeWidth="2.4" strokeLinecap="round" />
       <line x1="24" y1="51" x2="58" y2="51" stroke="#71717a" strokeWidth="2.4" strokeLinecap="round" />
       <line x1="24" y1="62" x2="76" y2="62" stroke="#71717a" strokeWidth="2.4" strokeLinecap="round" />
       <circle cx="86" cy="57" r="6.5" stroke="#ff6a00" strokeWidth="2.4" />
     </svg>
-  );
-}
-
-/** One line of the title: letters rise out of a mask, staggered */
-function RevealLine({ text, open, delay, reduced, className = "" }) {
-  return (
-    <span className={`block ${className}`} aria-label={text}>
-      <span aria-hidden="true" className="inline-flex overflow-hidden pb-[0.05em]">
-        {[...text].map((ch, i) => (
-          <motion.span
-            key={i}
-            className="inline-block"
-            initial={false}
-            animate={
-              open
-                ? { y: "0%", opacity: 1, filter: "blur(0px)" }
-                : { y: "115%", opacity: 0, filter: "blur(6px)" }
-            }
-            transition={{
-              duration: reduced ? 0 : 0.75,
-              ease: HERO_EASE,
-              delay: open && !reduced ? delay + i * 0.05 : 0,
-            }}
-          >
-            {ch}
-          </motion.span>
-        ))}
-      </span>
-    </span>
-  );
-}
-
-/** Four-point twinkle star */
-function Sparkle({ open, reduced, color, size = 14, delay = 0, className = "" }) {
-  return (
-    <motion.svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      className={`absolute pointer-events-none ${className}`}
-      style={{ color, filter: `drop-shadow(0 0 6px ${color})` }}
-      initial={false}
-      animate={
-        open && !reduced
-          ? { scale: [0, 1, 0.35, 1, 0], opacity: [0, 1, 0.5, 1, 0], rotate: [0, 45, 90] }
-          : { scale: 0, opacity: 0 }
-      }
-      transition={{
-        duration: 2.4,
-        delay,
-        repeat: open && !reduced ? Infinity : 0,
-        repeatDelay: 0.8,
-        ease: "easeInOut",
-      }}
-    >
-      <path
-        d="M12 0 C12.8 8 16 11.2 24 12 C16 12.8 12.8 16 12 24 C11.2 16 8 12.8 0 12 C8 11.2 11.2 8 12 0Z"
-        fill="currentColor"
-      />
-    </motion.svg>
   );
 }
 
@@ -234,19 +91,6 @@ const TAGLINE = "Quick cuts of AI papers, model releases, and research notes.";
 export default function AcmBytes() {
   const heroRef = useRef(null);
   const gridRef = useRef(null);
-  const reduced = useReducedMotion();
-  const [open, setOpen] = useState(false);
-
-  // Curtains open once the page has settled
-  useEffect(() => {
-    const t = setTimeout(() => setOpen(true), reduced ? 0 : 500);
-    return () => clearTimeout(t);
-  }, [reduced]);
-
-  const replay = () => {
-    setOpen(false);
-    setTimeout(() => setOpen(true), 700);
-  };
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -274,8 +118,12 @@ export default function AcmBytes() {
         accentColor="#ff6a00"
       />
 
+      <header className="relative z-20 pt-7 sm:pt-9 pb-2 px-6 sm:px-10 lg:px-14">
+        <TopBarLogos />
+      </header>
+
       {/* =====================================================================
-          1. HERO — compact theatre stage, curtains draw back to reveal it
+          1. HERO — Immediate visible stage with subtle CSS hover transitions
          ===================================================================== */}
       <section
         ref={heroRef}
@@ -285,14 +133,11 @@ export default function AcmBytes() {
           style={{ opacity: stageOpacity }}
           className="relative w-full h-full bg-[#09090b] border-b-2 border-white/20 overflow-hidden select-none"
         >
-          {/* Stage content (revealed behind the curtains) */}
+          {/* Stage content */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pt-16 pb-12 gap-4 sm:gap-6 bg-black">
             {/* Spotlight cone */}
-            <motion.div
+            <div
               aria-hidden="true"
-              initial={false}
-              animate={{ opacity: open ? 1 : 0 }}
-              transition={{ duration: 1.6, delay: reduced ? 0 : 1.0 }}
               className="pointer-events-none absolute inset-x-0 top-0 h-full"
               style={{
                 background:
@@ -301,88 +146,35 @@ export default function AcmBytes() {
             />
 
             <div className="relative">
-              <Clapper open={open} delay={2.0} reduced={reduced} />
+              <Clapper />
             </div>
 
-            {/* Title with sparkles + shimmer */}
+            {/* Title with light CSS hover transition */}
             <div className="relative">
               <h1 className="relative font-anton font-black uppercase tracking-[-0.015em] leading-[0.92] text-[56px] sm:text-[92px] md:text-[128px] lg:text-[160px] xl:text-[184px]">
-                <RevealLine text="BYTE-SIZED" open={open} delay={1.1} reduced={reduced} className="text-white" />
-                <RevealLine text="CONTEXT." open={open} delay={1.55} reduced={reduced} className="text-[#ff6a00] mt-1" />
+                <span className="block text-white transition-all duration-300 ease-out hover:text-[#facc15] hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  BYTE-SIZED
+                </span>
+                <span className="block text-[#ff6a00] mt-1 transition-all duration-300 ease-out hover:text-white hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  CONTEXT.
+                </span>
               </h1>
-
-              {/* Light sweep across the letters */}
-              <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-                {!reduced && open && (
-                  <motion.div
-                    className="absolute top-0 bottom-0 w-1/4 -skew-x-[20deg] mix-blend-color-dodge bg-gradient-to-r from-transparent via-white/60 to-transparent"
-                    initial={{ x: "-150%" }}
-                    animate={{ x: "520%" }}
-                    transition={{ duration: 1.3, ease: "easeInOut", delay: 2.8, repeat: Infinity, repeatDelay: 3.5 }}
-                  />
-                )}
-              </div>
-
-              <Sparkle open={open} reduced={reduced} color="#facc15" size={18} delay={2.4} className="-top-3 left-[6%]" />
-              <Sparkle open={open} reduced={reduced} color="#ff70a6" size={12} delay={3.1} className="top-[14%] -right-4" />
-              <Sparkle open={open} reduced={reduced} color="#ff6a00" size={16} delay={2.8} className="top-[46%] -left-5" />
-              <Sparkle open={open} reduced={reduced} color="#ffffff" size={10} delay={3.6} className="top-[38%] left-[48%]" />
-              <Sparkle open={open} reduced={reduced} color="#facc15" size={14} delay={3.3} className="-bottom-3 right-[10%]" />
-              <Sparkle open={open} reduced={reduced} color="#ff70a6" size={16} delay={2.6} className="-bottom-4 left-[22%]" />
-              <Sparkle open={open} reduced={reduced} color="#ffffff" size={9} delay={4.0} className="top-[8%] right-[30%]" />
             </div>
 
-            {/* Tri-colour rule draws in */}
-            <motion.div
+            {/* Tri-colour rule */}
+            <div
               aria-hidden="true"
-              initial={false}
-              animate={{ scaleX: open ? 1 : 0 }}
-              transition={{ duration: reduced ? 0 : 0.8, ease: HERO_EASE, delay: open && !reduced ? 2.3 : 0 }}
-              className="h-[3px] w-48 sm:w-72 origin-center bg-gradient-to-r from-[#ff6a00] via-[#facc15] to-[#ff70a6]"
+              className="h-[3px] w-48 sm:w-72 bg-gradient-to-r from-[#ff6a00] via-[#facc15] to-[#ff70a6]"
             />
 
-            {/* Tagline: word by word */}
-            <p
-              aria-label={TAGLINE}
-              className="relative max-w-sm sm:max-w-xl font-mono text-xs sm:text-sm tracking-[0.15em] uppercase text-white/75 leading-relaxed [text-wrap:balance]"
-            >
-              {TAGLINE.split(" ").map((w, i) => (
-                <motion.span
-                  key={i}
-                  aria-hidden="true"
-                  className="inline-block mr-[0.5em]"
-                  initial={false}
-                  animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                  transition={{
-                    duration: reduced ? 0 : 0.5,
-                    ease: HERO_EASE,
-                    delay: open && !reduced ? 2.5 + i * 0.07 : 0,
-                  }}
-                >
-                  {w}
-                </motion.span>
-              ))}
+            {/* Tagline */}
+            <p className="relative max-w-sm sm:max-w-xl font-mono text-xs sm:text-sm tracking-[0.15em] uppercase text-white/75 leading-relaxed [text-wrap:balance] transition-colors duration-200 ease-out hover:text-white motion-reduce:transition-none">
+              {TAGLINE}
             </p>
 
             {/* Footlight bar */}
             <div className="absolute bottom-0 inset-x-0 h-2 bg-gradient-to-r from-[#ff6a00]/70 via-[#facc15]/50 to-[#ff70a6]/70" />
           </div>
-
-          {/* Curtains + valance (valance stays fixed) */}
-          <Curtain side="left" open={open} reduced={reduced} />
-          <Curtain side="right" open={open} reduced={reduced} />
-          <Valance reduced={reduced} />
-
-          {/* Replay */}
-          <button
-            type="button"
-            onClick={replay}
-            aria-label="Replay curtain opening"
-            className="absolute bottom-3 right-3 z-50 flex items-center gap-1.5 border border-white/30 bg-black/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/80 hover:text-[#ff6a00] hover:border-[#ff6a00]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6a00] transition-colors"
-          >
-            <RotateCcw className="w-3 h-3" />
-            Replay
-          </button>
         </motion.div>
       </section>
 

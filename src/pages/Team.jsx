@@ -17,6 +17,7 @@ import {
 import { eventsData } from "../data/eventsData";
 import { useBoundaryScrollNav } from "../hooks/useBoundaryScrollNav";
 import { BoundaryPullIndicators } from "../components/ui/BoundaryPullIndicators";
+import { TopBarLogos } from "../components/layouts/TopBarLogos";
 
 function isSpecificProfileUrl(url, kind) {
   if (!url) return false;
@@ -764,10 +765,7 @@ function PastYearDetailsModal({ archive, yearEvents, onClose }) {
             <X className="w-4 h-4" />
           </button>
 
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-white/55">
-            {archive.fileName} // ARCHIVED TERM
-          </div>
-          <h3 className="font-sans text-3xl sm:text-5xl font-black tracking-[-0.03em] mt-1">
+          <h3 className="font-sans text-3xl sm:text-5xl font-black tracking-[-0.03em]">
             {archive.year}
           </h3>
           <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-white/75 mt-2">
@@ -898,10 +896,6 @@ function MemberSpotlightModal({ member, allMembers, onSelect, onClose }) {
 
           <div className="md:col-span-7 p-6 sm:p-10 flex flex-col justify-between bg-[#09090b] text-white">
             <div>
-              <div className="font-mono text-xs uppercase tracking-[0.22em] text-white/55 mb-2">
-                {member.badgeTag || "COMMITTEE"} // 2026–27
-              </div>
-
               <h2 className="font-sans text-3xl sm:text-4xl font-black uppercase tracking-[-0.03em] leading-none text-white">
                 {member.name}
               </h2>
@@ -1019,6 +1013,10 @@ export default function Team() {
         nextLabel="Continue to ACM Bytes"
       />
 
+      <header className="relative z-20 pt-7 sm:pt-9 pb-2 px-6 sm:px-10 lg:px-14">
+        <TopBarLogos />
+      </header>
+
       {/* =====================================================================
           1. HERO — Pure Black Background + Polaroid OneStep+ Hero
          ===================================================================== */}
@@ -1035,9 +1033,6 @@ export default function Team() {
             <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-10 pt-16 sm:pt-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-4">
               {/* Left Editorial Heading */}
               <div className="lg:col-span-7 flex flex-col items-start text-left">
-                <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-[#ff6a00] mb-4">
-                  Introducing Committee 2026–27
-                </p>
                 <h1 className="font-sans font-black tracking-[-0.035em] leading-[0.95] text-5xl sm:text-7xl lg:text-[84px] xl:text-[96px] text-white">
                   People Behind
                   <br />
@@ -1141,18 +1136,10 @@ export default function Team() {
          ===================================================================== */}
       <section className="bg-[#000000] border-t border-white/15 py-16 sm:py-24 overflow-x-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#facc15]/85 mb-2">
-                KODAK 200 ARCHIVE // PAST COMMITTEES
-              </p>
-              <h2 className="font-sans text-4xl sm:text-6xl font-black uppercase tracking-[-0.03em] text-white">
-                PREVIOUS YEAR COMMITTEES
-              </h2>
-            </div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/60">
-              Select any film strip to expand details
-            </p>
+          <div className="mb-10 sm:mb-14">
+            <h2 className="font-sans text-4xl sm:text-6xl font-black uppercase tracking-[-0.03em] text-white">
+              PREVIOUS YEAR COMMITTEES
+            </h2>
           </div>
         </div>
 

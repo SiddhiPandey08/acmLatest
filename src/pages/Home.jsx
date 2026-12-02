@@ -13,8 +13,7 @@ import {
 import { CreativeNavSection } from "../components/home/CreativeNavSection";
 import { useBoundaryScrollNav } from "../hooks/useBoundaryScrollNav";
 import { BoundaryPullIndicators } from "../components/ui/BoundaryPullIndicators";
-import sigaiLogo from "../assets/sigai-logo.webp";
-import tcetLogo from "../assets/tcetLogo.png"
+import { TopBarLogos } from "../components/layouts/TopBarLogos";
 
 const Footer = lazy(() => import("../components/layouts/Footer"));
 
@@ -110,44 +109,7 @@ export default function Home() {
           className="relative z-10 min-h-[92vh] sm:min-h-screen flex flex-col justify-between px-6 sm:px-10 lg:px-14 py-7 sm:py-9 pb-8 sm:pb-12"
         >
           {/* Top Logos: TCET ACM SIGAI + TCET */}
-          <div className="flex items-center justify-center gap-6 sm:gap-10">
-            <div className="flex items-center gap-2.5 bg-[#18181b] border border-white/20 text-white px-3 py-1.5 rounded-xl">
-              <img
-                src={sigaiLogo}
-                alt="TCET ACM SIGAI Logo"
-                width={32}
-                height={32}
-                decoding="async"
-                fetchPriority="high"
-                className="h-7 sm:h-8 w-auto object-contain"
-              />
-              <span className="font-mono text-[10px] sm:text-xs font-bold tracking-wider uppercase">
-                TCET ACM SIGAI
-              </span>
-            </div>
-
-            <span className="h-5 w-[1px] bg-white/25" />
-
-            <div className="flex items-center gap-2.5 border border-white/25 bg-white/5 px-3.5 py-1.5 rounded-xl">
-              <img
-                src={tcetLogo}
-                alt="TCET Emblem"
-                width={32}
-                height={32}
-                decoding="async"
-                fetchPriority="high"
-                className="h-7 sm:h-8 w-auto object-contain rounded-md bg-white p-0.5"
-              />
-              <div className="text-left leading-tight">
-                <span className="block font-sans font-extrabold text-xs sm:text-sm tracking-tight text-white">
-                  TCET
-                </span>
-                <span className="block font-mono text-[9px] tracking-[0.16em] text-white/60 uppercase">
-                  Mumbai
-                </span>
-              </div>
-            </div>
-          </div>
+          <TopBarLogos />
 
           {/* Centered Hero Typography */}
           <motion.div
@@ -224,12 +186,6 @@ export default function Home() {
               viewport={{ once: false, amount: 0.25 }}
               className="lg:col-span-7 space-y-5"
             >
-              <motion.p
-                variants={fadeUpItem}
-                className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#ff6a00]"
-              >
-                COMMUNITY
-              </motion.p>
               <motion.h2
                 variants={fadeUpItem}
                 className="font-sans text-4xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-white leading-none"
@@ -291,9 +247,8 @@ export default function Home() {
                   VISION
                 </h3>
                 <p className="font-mono text-sm sm:text-[15px] leading-relaxed text-white/85">
-                  To be a leading student chapter that inspires innovation,
-                  fosters peer-led research, and cultivates future leaders in
-                  Artificial Intelligence and Machine Learning.
+                  To become a department of international relevance in the field
+                  of Artificial Intelligence and Machine Learning.
                 </p>
               </motion.div>
 
@@ -305,11 +260,24 @@ export default function Home() {
                 <h3 className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#facc15]">
                   MISSION
                 </h3>
-                <p className="font-mono text-sm sm:text-[15px] leading-relaxed text-white/85">
-                  To empower students with deep technical mastery, hands-on
-                  engineering, and open-source AI builds — encouraging them to
-                  apply intelligent systems for the betterment of society.
-                </p>
+                <ul className="list-disc pl-5 space-y-2.5 font-mono text-sm sm:text-[15px] leading-relaxed text-white/85">
+                  <li>
+                    <strong className="font-bold text-white">
+                      Education &amp; Innovation:
+                    </strong>{" "}
+                    Deliver quality education via modern tools and agile
+                    methodologies while fostering research to solve real-world
+                    problems through sustainable AI solutions.
+                  </li>
+                  <li>
+                    <strong className="font-bold text-white">
+                      Industry &amp; Growth:
+                    </strong>{" "}
+                    Build local and global employability by matching industry
+                    standards, strengthening institutional partnerships, and
+                    instilling leadership, ethics, and lifelong learning.
+                  </li>
+                </ul>
               </motion.div>
             </motion.div>
 
@@ -353,15 +321,6 @@ export default function Home() {
               viewport={{ once: false, amount: 0.25 }}
               className="lg:pr-14 space-y-5"
             >
-              <motion.div
-                variants={fadeUpItem}
-                className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.2em] text-white/65"
-              >
-                <span className="text-[#ff6a00] font-bold">EVENT HIGHLIGHT</span>
-                <span>·</span>
-                <span>7TH AUGUST 2026</span>
-              </motion.div>
-
               <motion.h2
                 variants={fadeUpItem}
                 className="font-sans text-4xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-white leading-none"
@@ -424,15 +383,6 @@ export default function Home() {
               viewport={{ once: false, amount: 0.25 }}
               className="lg:pl-14 order-1 lg:order-2 space-y-5"
             >
-              <motion.div
-                variants={fadeUpItem}
-                className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/65"
-              >
-                <span className="text-[#ff70a6] font-bold">COMMUNITY</span>
-                <span>·</span>
-                <span>SOCIAL OUTREACH · 14TH AUGUST 2026</span>
-              </motion.div>
-
               <motion.h2
                 variants={fadeUpItem}
                 className="font-sans text-4xl sm:text-5xl font-black uppercase tracking-[-0.03em] text-white leading-none"

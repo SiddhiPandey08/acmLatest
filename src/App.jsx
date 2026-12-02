@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 import Home from "./pages/Home";
 import ScrollToTop from "./components/ScrollToTop.jsx";
+import { SideIconNav } from "./components/layouts/SideIconNav.jsx";
 import "./index.css";
 
 
@@ -36,8 +37,9 @@ function AppContent() {
       <Suspense fallback={null}>
       </Suspense>
       <ScrollToTop />
+      <SideIconNav />
 
-      <main className="w-full">
+      <main className="w-full pb-20 md:pb-0">
         <Suspense fallback={<RouteFallback />}>
           <AnimatePresence mode="wait">
             {/* Pure opacity crossfade preserves position: sticky on child sections */}

@@ -69,6 +69,27 @@ body::-webkit-scrollbar {
   display: none;
 }
 
+/* Mobile horizontal scroll container (<= 768px) */
+@media (max-width: 768px) {
+  .mobile-h-scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .mobile-h-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-h-scroll > * {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
 /* Accessibility: respect user motion preferences globally */
 @media (prefers-reduced-motion: reduce) {
 

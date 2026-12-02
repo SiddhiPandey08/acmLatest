@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
 import { BoundaryPullIndicators } from "../components/ui/BoundaryPullIndicators";
 import { useBoundaryScrollNav } from "../hooks/useBoundaryScrollNav";
+import { TopBarLogos } from "../components/layouts/TopBarLogos";
 
 /* ──────────────────────────────────────────────
    Tejas Magazine Archive — Complete Edition Data
@@ -316,20 +317,11 @@ export default function Publications() {
         nextLabel="Continue to Team"
       />
 
-      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-12 flex flex-col items-center">
-        <div className="w-full flex items-center justify-between font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white/50 border-b border-white/10 pb-3 mb-6 sm:mb-8">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#facc15]" />
-            <span>CHAPTER III // TEJAS MAGAZINE</span>
-          </div>
-          <span className="hidden sm:inline text-white/40">
-            ALL EIGHT VOLUMES IN ARCHIVE
-          </span>
-          <span className="text-[#ff6a00] font-bold">
-            [ DIGITAL REPOSITORY ]
-          </span>
-        </div>
+      <header className="relative z-20 pt-7 sm:pt-9 pb-2 px-6 sm:px-10 lg:px-14">
+        <TopBarLogos />
+      </header>
 
+      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 flex flex-col items-center">
         <div className="relative w-full max-w-5xl h-[280px] sm:h-[340px] md:h-[390px] flex items-center justify-center overflow-visible select-none my-2 sm:my-4">
           <div
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-[#ff6a00]/15 blur-3xl pointer-events-none"
@@ -383,12 +375,6 @@ export default function Publications() {
         </div>
 
         <div className="text-center my-2 sm:my-4 select-none max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 mb-2 font-mono text-[10px] sm:text-xs tracking-[0.28em] uppercase text-white/55">
-            <span>TCET ACM SIGAI</span>
-            <span className="text-[#ff6a00]">✦</span>
-            <span>TECHNICAL PUBLICATION ARCHIVE</span>
-          </div>
-
           <h1 className="font-anton font-black uppercase text-white tracking-[-0.035em] leading-[0.88] text-5xl sm:text-7xl md:text-8xl lg:text-[96px]">
             TEJAS <span className="text-[#ff6a00]">DIGITAL</span>
           </h1>

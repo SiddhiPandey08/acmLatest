@@ -6,6 +6,7 @@ import { EventsHeroIllustration } from "../components/events/EventsHeroIllustrat
 import { EventFileModal } from "../components/events/EventFileModal";
 import { useBoundaryScrollNav } from "../hooks/useBoundaryScrollNav";
 import { BoundaryPullIndicators } from "../components/ui/BoundaryPullIndicators";
+import { TopBarLogos } from "../components/layouts/TopBarLogos";
 
 const ACADEMIC_YEARS = ["2026-27", "2025-26", "2024-25"];
 
@@ -183,6 +184,10 @@ export default function Events() {
         nextLabel="Continue to Blogs"
       />
 
+      <header className="relative z-20 pt-7 sm:pt-9 pb-2 px-6 sm:px-10 lg:px-14">
+        <TopBarLogos />
+      </header>
+
       {/* =====================================================================
           1. HERO — Experimental Cut-Paper Poster "COMMUNITY EVENTS"
          ===================================================================== */}
@@ -196,7 +201,7 @@ export default function Events() {
           2. ARCHIVE FOLDER CABINET (Wider & Compact Horizontal Proportions)
          ===================================================================== */}
       <section ref={cabinetRef} className="max-w-6xl mx-auto px-4 sm:px-6 pt-4">
-        <div className="flex flex-wrap items-end gap-2 sm:gap-3 border-b border-white/15 pb-0">
+        <div className="mobile-h-scroll flex flex-wrap items-end gap-2 sm:gap-3 border-b border-white/15 pb-0">
           {ACADEMIC_YEARS.map((yr) => {
             const isActive = selectedYear === yr;
             const isUnlocked = unlockedYears.has(yr);

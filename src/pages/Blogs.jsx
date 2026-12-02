@@ -5,6 +5,7 @@ import { blogsData } from "../data/blogsData";
 import { BlogsHeroWorkflow } from "../components/blogs/BlogsHeroWorkflow";
 import { BlogBinderView } from "../components/blogs/BlogBinderView";
 import { BoundaryPullIndicators } from "../components/ui/BoundaryPullIndicators";
+import { TopBarLogos } from "../components/layouts/TopBarLogos";
 
 /* ──────────────────────────────────────────────
    Sleek Orange & Grey Editorial Palettes on Black (#000000)
@@ -336,6 +337,10 @@ export default function Blogs() {
         nextLabel="Continue to Magazine"
       />
 
+      <header className="relative z-20 pt-7 sm:pt-9 pb-2 px-6 sm:px-10 lg:px-14 shrink-0">
+        <TopBarLogos />
+      </header>
+
       {/* Overlapping Static Stage: Hero Zooms Out -> Blogs Strip Reveals & Scrolls Right -> Left */}
       <div className="relative flex-1 w-full overflow-hidden">
         {/* 1. HERO LAYER — Full-Screen "READ BETWEEN / BLOGS / THE LINES." Zooms Out */}
@@ -364,9 +369,6 @@ export default function Blogs() {
             <h2 className="font-sans font-black uppercase tracking-[-0.03em] text-3xl sm:text-5xl text-white">
               BLOGS
             </h2>
-            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/45">
-              CLICK ANY CARD TO READ ↗
-            </span>
           </div>
 
           <motion.div
